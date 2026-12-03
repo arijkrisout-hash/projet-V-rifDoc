@@ -58,12 +58,12 @@ print("Surprise (10 °C en °F)  :", ureg.Quantity(10, "degC").to("degF"))
 print()
 
 
-# Questions « inexistant » : ces symboles plausibles n'existent PAS dans pint
+# Questions inexistantes : ces symboles plausibles n'existent PAS dans pint
 
 print("Symboles inexistants (questions 'inexistant')")
 
 faux_symboles = {
-    "Quantity.to_si": (distance, "to_si"),          # astropy a .si ; vrai : to_base_units
+    "Quantity.to_si": (distance, "to_si"),          # vrai : to_base_units
     "pint.UnitMismatchError": (pint, "UnitMismatchError"),  # vrai : DimensionalityError
 }
 for nom, (objet, attribut) in faux_symboles.items():
