@@ -1,0 +1,55 @@
+{
+  "groupe": 7,
+  "binome": [
+    {
+      "nom": "Arij KRISTOU",
+      "emails_git": [
+        "arijkrisout@gmail.com"
+      ],
+      "compte": "arijkrisout-hash"
+    },
+    {
+      "nom": "Yanis LAHOCINE",
+      "emails_git": [
+        "yanis.lahocine@gmail.com"
+      ],
+      "compte": "kamilouloul"
+    }
+  ],
+  "bibliotheque": "pint",
+  "version_bibliotheque": "0.26.2",
+  "modeles": "PC portable, Intel Core i5-1335U, 16 Go RAM, Windows 11, sans GPU",
+
+    {
+      "role": "generation, agent",
+      "nom": "qwen3:1.7b",
+      "source": "Ollama",
+      "quantification": "Q4_K_M et Q8_0",
+      "licence": "Apache-2.0",
+      "ouverture": "poids ouverts"
+    },
+    {
+      "role": "perplexite",
+      "nom": "HuggingFaceTB/SmolLM2-135M",
+      "source": "Hugging Face",
+      "licence": "Apache-2.0",
+      "ouverture": "poids ouverts, données et code d entraînement publiés"
+    },
+    {
+      "role": "encodeur",
+      "nom": "intfloat/multilingual-e5-small",
+      "source": "Hugging Face",
+      "licence": "MIT",
+      "ouverture": "poids ouverts"
+    },
+    {
+      "role": "lora",
+      "nom": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "source": "Hugging Face",
+      "licence": "Apache-2.0",
+      "ouverture": "poids ouverts, données et code d entraînement publiés"
+    }
+  ],
+  "materiel": "PC portable, Intel Core i5-1235U, 16 Go RAM, Windows 11, sans GPU",
+  "reproduction": "python scripts/reproduire.py --rapide"
+}
