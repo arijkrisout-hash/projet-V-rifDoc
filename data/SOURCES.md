@@ -30,18 +30,16 @@ difficiles à nettoyer).
 | Signatures | toutes | adresses mémoire `at 0x7f…` retirées (changent à chaque exécution). |
 | Guide : blocs `.. raw:: html`, commentaires `..`, cibles de liens | — | illisibles ou sans contenu ; les exemples `doctest` et les `note`/`warning` sont gardés. |
 
-Remarque : notre extraction brute donne 345 entrées (12 656 mots) contre 338 (12 544 mots) annoncées dans
-`donnees/BIBLIOTHEQUES.md` du kit. L'écart vient de la version de Python utilisée pour l'extraction (des
-membres hérités de `typing` diffèrent). Il disparaît en majorité au nettoyage. *(À vérifier : remplacer
-`corpus/brut/pint.jsonl` par le fichier du kit et relancer le script ; noter ici les nouveaux chiffres.)*
+Le fichier brut est celui fourni par le kit (`donnees/corpus/pint.jsonl`, 338 entrées, 12 544 mots, extrait
+le 2 décembre 2026). Bilan du nettoyage : 338 + 66 ajoutées − 96 supprimées = 308 entrées.
 
 ## Taille (`python scripts/taille_corpus.py`)
 
 | Fichier | Entrées | Caractères | Mots | Tokens Qwen3 | Tokens SmolLM2 |
 |---|---|---|---|---|---|
-| `pint.jsonl` (API) | 315 | 76 983 | 11 252 | *à mesurer* | *à mesurer* |
+| `pint.jsonl` (API) | 308 | 76 354 | 11 159 | *à mesurer* | *à mesurer* |
 | `pint_guide.jsonl` (guide) | 97 | 111 152 | 14 964 | *à mesurer* | *à mesurer* |
-| **Total** | **412** | **188 135** | **26 216** | *à mesurer* | *à mesurer* |
+| **Total** | **405** | **187 506** | **26 123** | *à mesurer* | *à mesurer* |
 
 Les colonnes de tokens sont remplies par `python scripts/taille_corpus.py` (télécharge les deux tokenizers
 depuis Hugging Face ; résultat brut dans `resultats/taille_corpus.json`).

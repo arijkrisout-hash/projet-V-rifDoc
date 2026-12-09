@@ -15,7 +15,7 @@ qu'une hypothèse confirmée.
   et `data/lora/train.jsonl` + `data/lora/test.jsonl`, noms contrôlés par `verifier_depot.py`.
 - **À compléter** : qui fait quoi, aujourd'hui.
 
-## 2026-12-09 · (membre à préciser) · Nettoyage et complément du corpus
+## 2026-12-09 · Arij · Nettoyage et complément du corpus
 - **Contexte** : l'extraction du kit (`outils/extraire_doc.py`) ne contient **pas** `pint.Quantity` ni ses
   méthodes (`to`, `to_base_units`, `magnitude`, `m_as`...) : ces classes sont créées dynamiquement par le
   registre, l'extraction ne les voit pas. 11 entrées décrivent `typing.Generic`, `typing.Protocol`... et non pint ;
@@ -24,7 +24,7 @@ qu'une hypothèse confirmée.
   docstrings héritées (−11), les modules vides (−29) et les doublons (−56, on garde le chemin public le plus
   court). On ajoute le guide utilisateur (21 pages, BSD-3) dans un fichier séparé `pint_guide.jsonl`, pour
   pouvoir mesurer au lot 4 si le guide aide la recherche.
-- **Résultat** : API 315 entrées / 11 252 mots ; guide 97 passages / 14 964 mots ; total 188 135 caractères.
+- **Résultat** : API 308 entrées / 11 159 mots ; guide 97 passages / 14 964 mots ; total 187 506 caractères.
   Tokens : à mesurer avec `scripts/taille_corpus.py`.
 - **Ce qui nous a surpris** : la docstring de `UnitRegistry` est fausse sur deux valeurs par défaut
   (`default_as_delta` : doc False, réel True ; `on_redefinition` : doc 'raise', réel 'warn'). Un RAG fidèle à
