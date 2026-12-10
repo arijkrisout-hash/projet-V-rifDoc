@@ -20,3 +20,13 @@ Candidats du 9/12 (à vérifier et décrire avec vos mots) :
    en relançant chaque essai avec un registre neuf.
 2. La première version du dédoublonnage du corpus gardait `pint.UnitRegistry.Measurement` et supprimait
    `pint.Measurement`, le nom public. Détecté en contrôlant la présence des symboles attendus par les questions.
+
+   #Rédaction des questions
+   Nombre de questions ia_relue : 0 / 40 (ou le bon nombre). Les questions ont été écrites par nous à partir de la fiche data/faits_pint_verifies.md, produite avec l'aide d'une IA ; chaque réponse attendue a été vérifiée dans Python sur pint 0.26.2 et contrôlée par scripts/verifier_donnees.py.
+
+   ## Questions et tâches proposées par une IA
+Nombre de questions `origine: ia_relue` : 9 / 40 (22,5 %) : Q03, Q07, Q10, Q13, Q20, Q29, Q33, Q36, Q39.
+Les autres questions et les 15 tâches ont été écrites par nous, à partir de la fiche
+`data/faits_pint_verifies.md` (produite avec l'aide de Claude, puis revérifiée).
+Relecture : chaque réponse attendue a été vérifiée en exécutant pint 0.26.2 ; chaque tâche a une solution
+de référence (`data/solutions/`) exécutée avec ses tests par `scripts/verifier_donnees.py` (0 erreur).
