@@ -57,3 +57,19 @@ qu'une hypothèse confirmée.
 ## 2026-12-10 — Lot 2 : Hypothèse avant comparaison des tokenizers
 
 * **Hypothèse :** Les questions rédigées en français consommeront au moins 25 à 35 % de tokens par mot de plus que la documentation technique de Pint en anglais, et le tokenizer de `SmolLM2-135M` découpera davantage les identifiants Python en `snake_case` et les unités composées que celui de `Qwen3-1.7B`.
+
+
+
+
+## 2026-12-10 — Lot 2 : Résultats de la comparaison des tokenizers et coût RAG
+
+* **Verdict sur l'hypothèse :** Hypothèse **partiellement confirmée** :
+  * *Langue (FR vs EN) :* Sur `SmolLM2-135M`, les questions en français coûtent **+20,8 %** de tokens/mot de plus que la documentation anglaise (2,018 vs 1,671). Sur `Qwen3-1.7B`, l'écart tombe à **+3,7 %** (1,568 vs 1,512), montrant une meilleure couverture multilingue de Qwen3.
+  * *Code Python :* Le code consomme environ deux fois plus de tokens par mot que la prose anglaise sur les deux modèles (`3,007` tokens/mot pour Qwen3 ; `3,582` pour SmolLM2).
+* **Analyse des 3 types de découpages (pour le rapport) :**
+  1. **Noms de fonctions et chemins pointés (`pint.UnitRegistry.to_base_units`, `OffsetUnitCalculusError`) :** Le nom `pint` est toujours coupé en `'p' | 'int'`. `Qwen3` fusionne le point `.` avec le segment suivant (`'.Unit'`, `'.to'`, **7 tokens** au total), alors que `SmolLM2` isole chaque point `'.'` et coupe `Registry` en `'Reg' | 'istry'` (**12 tokens**). Les noms en CamelCase (`OffsetUnitCalculusError`) sont découpés proprement aux frontières lexicales sur les deux modèles (5 tokens).
+  2. **Identifiants `snake_case` (`autoconvert_offset_to_baseunit=True`) :** `Qwen3` rattache chaque underscore `_` au mot suivant (`'_offset'`, `'_to'`, `'_base'`) et regroupe `'=True'` en un seul token (**7 tokens**). `SmolLM2` isole chaque `'_'` et `'='` et fragmente `autoconvert` en `'aut' | 'ocon' | 'vert'` (**12 tokens**, soit +71 % de surcoût).
+  3. **Unités et grandeurs numériques (`9.81 m/s² ; 3 km/h ; 25 °C ; 4 µm`) :** Coût quasi identique (**23 tokens** pour Qwen3 vs **24** pour SmolLM2). Les nombres sont découpés chiffre par chiffre (`'9' | '.' | '8' | '1'`), ce qui favorise la précision arithmétique. Les unités simples précédées d'un espace (`' m'`, `' km'`) restent entières, avec de légères différences sur les barres et préfixes (`'/s'` fusionné chez Qwen3 vs `'/' | 's'` chez SmolLM2 ; `' µm'` fusionné chez SmolLM2 vs `' µ' | 'm'` chez Qwen3).
+* **Dimensionnement du prompt RAG (5 passages) :** Au 90e centile (`p90`), un contexte de 5 passages occupe **920 tokens** sur `Qwen3-1.7B` (**22,5 %** d'une fenêtre `num_ctx=4096` sous Ollama) et **1 084 tokens** sur `SmolLM2-135M` (**26,5 %**), ce qui laisse plus de 70 % de la fenêtre disponible pour les consignes et la réponse générée.
+
+
