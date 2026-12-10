@@ -73,3 +73,12 @@ qu'une hypothèse confirmée.
 * **Dimensionnement du prompt RAG (5 passages) :** Au 90e centile (`p90`), un contexte de 5 passages occupe **920 tokens** sur `Qwen3-1.7B` (**22,5 %** d'une fenêtre `num_ctx=4096` sous Ollama) et **1 084 tokens** sur `SmolLM2-135M` (**26,5 %**), ce qui laisse plus de 70 % de la fenêtre disponible pour les consignes et la réponse générée.
 
 
+## 2026-12-10 — Lot 3 : Hypothèses avant expériences (décodage et LoRA)
+
+* **Périmètre (Lot 3 — partie Yanis) :**
+  1. **Échantillonnage et décodage (`resultats/taches.jsonl`) :** Évaluation de `qwen3:1.7b` (via Ollama) sur les **15 tâches** de `data/taches.jsonl` à raison de **5 essais** par tâche et **4 températures** ($T \in \{0{,}0\,; 0{,}2\,; 0{,}5\,; 0{,}8\}$), soit 300 générations exécutées en bac à sable.
+  2. **Spécialisation LoRA (`SmolLM2-360M-Instruct`) :** Entraînement d'un adaptateur LoRA (rang $r = 8$, séquences de 256 tokens) pour imposer la structure JSON du projet, évalué avant et après entraînement sur les **30 exemples de test**.
+
+* **Hypothèses formulées avant mesure :**
+  1. **Écart entre `pass@1` et `pass@5` selon la température :** À basse température ($T \in \{0{,}0\,; 0{,}2\}$), le décodage quasi déterministe maximisera `pass@1` en évitant les hallucinations de méthodes Pint, mais `pass@5` n'apportera qu'un gain marginal (< 5 points) faute de diversité entre les 5 tirages. À l'inverse, à température élevée ($T = 0{,}8$), la variété des propositions permettra de rattraper des erreurs de syntaxe ou d'import sur au moins un essai : **`pass@5` dépassera `pass@1` d'au moins 15 points**, malgré un léger recul de `pass@1`.
+  2. **Fiabilité du format JSON après LoRA (`SmolLM2-360M-Instruct`) :** Avant entraînement, le modèle de base de 360M paramètres générera fréquemment du texte libre autour des accolades ou oubliera des champs obligatoires (> 30 % de sorties non parsables). Après fine-tuning LoRA, le taux de JSON syntaxiquement valide et conforme au schéma sur les 30 exemples de test progressera d'**au moins 35 points** (pour atteindre > 85 % de réussite), avec une courbe de perte décroissante dès la première époque.
