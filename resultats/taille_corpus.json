@@ -1,0 +1,26 @@
+[
+  {
+    "fichier": "pint.jsonl",
+    "entrees": 308,
+    "caracteres": 76354,
+    "mots": 11159,
+    "tokens Qwen/Qwen3-1.7B": 16871,
+    "tokens HuggingFaceTB/SmolLM2-135M": 18644
+  },
+  {
+    "fichier": "pint_guide.jsonl",
+    "entrees": 97,
+    "caracteres": 111152,
+    "mots": 14964,
+    "tokens Qwen/Qwen3-1.7B": 29836,
+    "tokens HuggingFaceTB/SmolLM2-135M": 32505
+  },
+  {
+    "fichier": "TOTAL",
+    "entrees": 405,
+    "caracteres": 187506,
+    "mots": 26123,
+    "tokens Qwen/Qwen3-1.7B": 46707,
+    "tokens HuggingFaceTB/SmolLM2-135M": 51149
+  }
+]
