@@ -4,6 +4,7 @@
     {
       "nom": "Arij KRISTOU",
       "emails_git": [
+        "arij.kristou@ensta.fr",
         "arijkrisout@gmail.com"
       ],
       "compte": "arijkrisout-hash"
@@ -11,6 +12,7 @@
     {
       "nom": "Yanis LAHOCINE",
       "emails_git": [
+        "yanis.lahocine@ensta.fr",
         "yanis.lahocine@gmail.com"
       ],
       "compte": "kamilouloul"
@@ -18,8 +20,7 @@
   ],
   "bibliotheque": "pint",
   "version_bibliotheque": "0.26.2",
-  "modeles": "PC portable, Intel Core i5-1335U, 16 Go RAM, Windows 11, sans GPU",
-
+  "modeles": [
     {
       "role": "generation, agent",
       "nom": "qwen3:1.7b",
@@ -50,6 +51,6 @@
       "ouverture": "poids ouverts, données et code d entraînement publiés"
     }
   ],
-  "materiel": "PC portable, Intel Core i5-1235U, 16 Go RAM, Windows 11, sans GPU",
+  "materiel": "PC portable, Intel Core i5-1335U, 16 Go RAM, Windows 11, sans GPU",
   "reproduction": "python scripts/reproduire.py --rapide"
 }
