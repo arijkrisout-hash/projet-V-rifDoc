@@ -47,7 +47,7 @@ qu'une hypothèse confirmée.
 
 ## 2026-12-10 — Lot 2 : Hypothèses avant la comparaison des tokenizers
 
-<<<<<<< HEAD
+
 ## 2026-12-10 — Lot 3 : Hypothèses avant expériences (décodage et LoRA)
 
 * **Périmètre (Lot 3 — partie Yanis) :**
@@ -57,10 +57,23 @@ qu'une hypothèse confirmée.
 * **Hypothèses formulées avant mesure :**
   1. **Écart entre `pass@1` et `pass@5` selon la température :** À basse température ($T \in \{0{,}0\,; 0{,}2\}$), le décodage quasi déterministe maximisera `pass@1` en évitant les hallucinations de méthodes Pint, mais `pass@5` n'apportera qu'un gain marginal (< 5 points) faute de diversité entre les 5 tirages. À l'inverse, à température élevée ($T = 0{,}8$), la variété des propositions permettra de rattraper des erreurs de syntaxe ou d'import sur au moins un essai : **`pass@5` dépassera `pass@1` d'au moins 15 points**, malgré un léger recul de `pass@1`.
   2. **Fiabilité du format JSON après LoRA (`SmolLM2-360M-Instruct`) :** Avant entraînement, le modèle de base de 360M paramètres générera fréquemment du texte libre autour des accolades ou oubliera des champs obligatoires (> 30 % de sorties non parsables). Après fine-tuning LoRA, le taux de JSON syntaxiquement valide et conforme au schéma sur les 30 exemples de test progressera d'**au moins 35 points** (pour atteindre > 85 % de réussite), avec une courbe de perte décroissante dès la première époque.
-=======
+
 * **Contexte :** Comparaison des tokenizers de `Qwen/Qwen3-1.7B` et `HuggingFaceTB/SmolLM2-135M` sur trois types de textes (documentation Pint en anglais, questions en français, code Python) et estimation de l'empreinte d'un prompt RAG à 5 passages.
 * **Hypothèses formulées avant mesure :**
   1. **Surcoût du français par rapport à l'anglais :** Les questions rédigées en français consommeront **entre 30 % et 40 % de tokens par mot de plus** que la documentation anglaise sur les deux modèles (en raison des accents et de la morphologie), avec un écart encore plus prononcé pour `SmolLM2-135M`, entraîné majoritairement sur de l'anglais.
   2. **Fragmentation du code Python, du `snake_case` et des unités :** Le code Python dépassera **3 tokens par mot** (environ le double de la prose anglaise), et `SmolLM2-135M` découpera fortement les longs identifiants en `snake_case` (comme `autoconvert_offset_to_baseunit`) ainsi que les symboles d'unités composées (`m/s²`, `°C`, `µm`), ce qui risque d'augmenter le coût de génération sur les tâches de code.
   3. **Budget contexte d'un prompt RAG à 5 passages :** En empilant 5 passages longs de documentation (au 90e centile), le prompt complet dépassera **1 500 tokens** (plus de 35 % d'une fenêtre Ollama standard de `4096` tokens), ce qui obligerait à filtrer ou tronquer les passages avant génération.
->>>>>>> 7e9714f7fdcf943223d4d638b6068ab3bbdb8975
+
+## 2026-12-11 — Lot 3 : Verdict sur l'échantillonnage et le décodage (`qwen3:1.7b`)
+
+- **Résultats mesurés (`evaluer.py taches --rejouer --k 5`, 15 tâches × 5 essais) :**
+  - `T=0.0` : `pass@1 = 0.067` | `pass@5 = 0.067` | `pass^5 = 0.067` (latence médiane `4,50 s`, `0 %` bloqué).
+  - `T=0.2` : `pass@1 = 0.080` | `pass@5 = 0.133` | `pass^5 = 0.067` (latence médiane `4,12 s`, `0 %` bloqué).
+  - `T=0.5` : `pass@1 = 0.080` | `pass@5 = 0.133` | `pass^5 = 0.067` (latence médiane `4,09 s`, `0 %` bloqué).
+  - `T=0.8` : `pass@1 = 0.093` | `pass@5 = 0.200` | `pass^5 = 0.067` (latence médiane `4,14 s`, `0 %` bloqué).
+  - **Validation :** `0 désaccord(s)` entre le statut enregistré et le rejeu en bac à sable ; figure générée dans `figures/decodage_pass_at_k.png`.
+
+- **Comparaison avec les hypothèses :**
+  - **Hypothèse sur les basses températures ($T \in \{0{,}0\,; 0{,}2\}$) — infirmée sur `pass@1`, nuancée sur `pass@5` :** Contrairement à ce qui était attendu, $T = 0{,}0$ ne maximise pas `pass@1` (`0,067` contre `0,093` à $T = 0{,}8$). Sur 14 tâches sur 15, le décodage déterministe enferme `qwen3:1.7b` dans des erreurs systématiques d'API Pint (oubli de l'unité d'entrée dans `ureg(val)`, renvoi d'un objet `Quantity` au lieu d'un `float`). Si `pass@5` n'apporte aucun gain à $T = 0{,}0$ (`+0,0` point), $T = 0{,}2$ suffit déjà à débloquer une deuxième tâche sur un tirage (`pass@5 = 0,133`, soit `+5,3` points au-dessus de `pass@1`).
+  - **Hypothèse sur la température élevée ($T = 0{,}8$) — partiellement confirmée :** `pass@5` atteint bien son maximum à $T = 0{,}8$ (`0,200`, soit 3 tâches résolues sur 15), mais l'écart avec `pass@1` (`0,093`) est de **`+10,7` points** (en deçà des `+15` points annoncés), et `pass@1` **progresse** au lieu de reculer parce que la variance permet d'échapper aux biais déterministes du modèle.
+  - **Enseignement pour la suite (Lots 4 et 5) :** Le plafond de `pass^5 = 0,067` montre qu'un modèle de 1,7B sans documentation ni exécution reste trop fragile pour une génération en un seul coup ; l'ajout d'extraits ciblés de documentation Pint (RAG) puis d'une boucle d'exécution/correction est indispensable.
