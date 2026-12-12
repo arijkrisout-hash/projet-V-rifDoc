@@ -259,37 +259,10 @@ qu'une hypothèse confirmée.
   **rrf_symbole_jetonsv2, k = 60**.
 
 
-## 2026-12-12 · Arij · Lot 3 : résultats de la quantification Q4_K_M contre Q8_0
-- **Expérience** : `py scripts/quantification.py` (qwen3:1.7b = Q4_K_M, qwen3:1.7b-q8_0 = Q8_0 ; mêmes prompt
-  et options que `decodage_taches.py` : T = 0, num_predict 160, num_ctx 1024, 6 threads ; 15 tâches × 5 essais ;
-  i5-1335U, 16 Go, sans GPU). Résultats : `resultats/quantif.jsonl`, `resultats/taches_quantif.jsonl` ;
-  pass@1 recalculé par `py evaluer.py taches data/taches.jsonl resultats/taches_quantif.jsonl --rejouer --k 5`
-  (0 désaccord).
-- **Résultats** :
 
-  | | Q4_K_M | Q8_0 |
-  |---|---|---|
-  | mémoire mesurée (Ollama /api/ps) | 1,43 Gio | 2,23 Gio |
-  | mémoire théorique des poids | 1,15 Gio | 2,01 Gio |
-  | débit de génération (médiane) | 20,1 tokens/s | 14,6 tokens/s |
-  | lecture du prompt (médiane) | 1 987 tokens/s | 1 468 tokens/s |
-  | latence médiane / p95 | 5,0 s / 8,1 s | 6,6 s / 12,4 s |
-  | pass@1 / pass@5 | 0,067 / 0,067 | 0,080 / 0,133 |
+## 2026-12-12 — Lot 3 : premier essai LoRA sur CPU (`SmolLM2-360M-Instruct`)
 
-- **Calcul à la main** : 2 031 739 904 paramètres × 4,85 bits / 8 = 1,23 × 10⁹ octets = 1,15 Gio (Q4_K_M) ;
-  × 8,5 bits / 8 = 2,16 × 10⁹ octets = 2,01 Gio (Q8_0 : blocs de 32 poids sur 8 bits + une échelle fp16).
-  L'écart avec la mesure (+0,28 et +0,22 Gio) correspond surtout au cache KV : 2 × 28 couches × 8 têtes KV ×
-  128 × 2 octets ≈ 112 Kio par token, soit ≈ 0,11 Gio pour 1 024 tokens ; le reste vient des tampons de calcul.
-- **Contrôle** : le pass@1 de Q4_K_M (0,067) est identique à celui du décodage à T = 0 (entrée du 11/12) :
-  la mesure se reproduit d'un script à l'autre.
-- **Interprétation** :
-  1. La qualité ne change pas : 0,080 contre 0,067, soit un seul essai réussi de plus sur 75. Ce n'est pas
-     significatif. Doubler la précision des poids n'aide pas ce petit modèle sur nos tâches.
-  2. Q4_K_M occupe 36 % de mémoire en moins et génère 38 % plus vite. Sur processeur, la génération est
-     limitée par la lecture des poids en mémoire : des poids plus petits se lisent plus vite. Le gain observé
-     (×1,38) reste inférieur au rapport des tailles (8,5 / 4,85 = ×1,75), car décompresser les blocs K-quant de
-     Q4_K_M demande plus de calcul que ceux de Q8_0.
-  3. À T = 0, Q8_0 a pass@5 (0,133) > pass@1 (0,080) : une tâche a réussi sur certains essais seulement.
-     Ollama n'est donc pas parfaitement déterministe à température nulle (arrondis des calculs en parallèle).
-- **Décision** : on garde **Q4_K_M** pour la génération (lot 4) et l'agent (lot 5) : même qualité, moins de
-  mémoire, plus rapide.
+- **Hypothèse :** Un fine-tuning LoRA ($r = 8$, séquences de 256 tokens, 2 époques, 38 pas d'optimisation) sur `HuggingFaceTB/SmolLM2-360M-Instruct` fait passer le taux de sortie JSON valide `{"reponse", "symboles", "code"}` de 0 % à plus de 60 % sur les 30 exemples de test (`data/lora/test.jsonl`).
+- **Configuration et exécution :** Jeu de données généré par `scripts/preparer_lora.py` (150 exemples `train`, 30 `test`, 0 fuite). Entraînement local sur CPU (Ubuntu, Dell XPS 13 9300, sans GPU) via `scripts/entrainer_lora.py` (`lr=2e-4`, `batch_size=4`, `grad_accum=2`, `max_new_tokens=110`). Durée : 37,7 min ; perte d'entraînement passée de `2,891` à `2,352`.
+- **Résultat et diagnostic :** `evaluer.py format` affiche `0/30` (`0.000`) JSON valide avant et après LoRA (`resultats/format.jsonl`, courbe dans `figures/lora_perte.png`). L'inspection des sorties montre que le modèle répond encore en prose française sans ouvrir `{` : 38 pas sur les seules projections d'attention ne suffisent pas à corriger l'alignement conversationnel du modèle de base.
+- **Décision pour la suite :** Conserver ce point de référence dans Git et relancer l'entraînement sur GPU gratuit Google Colab (autorisé par le plan pour la LoRA) avec 5 époques (`batch_size=4`, `grad_accum=1`, `lr=3e-4`, 190 pas), `max_new_tokens=180` et l'extension de LoRA aux couches MLP (`gate_proj`, `up_proj`, `down_proj`) avant de poser le tag `v0.2`[cite: 2].
