@@ -148,3 +148,67 @@ qu'une hypothèse confirmée.
   médiane de 18 mots : une fenêtre de 120 mots mélange plusieurs symboles mais n'en porte qu'un), surtout
   pour e5 et sur les questions `exception` et `comparaison`.
 - **Commande** : `py scripts/recherche.py` puis `py evaluer.py recherche data/questions.jsonl resultats/recherche.jsonl`.
+
+
+## 2026-12-12 · Arij · Lot 4 : résultats de la recherche
+- **Expérience** : `py scripts/recherche.py` (BM25 rank-bm25 ; multilingual-e5-small avec préfixes
+  query:/passage: ; RRF k = 60 ; découpage par symbole ≤ 200 mots contre fenêtre de 120 mots avec
+  chevauchement de 40), 34 questions avec preuve. Mesure :
+  `py evaluer.py recherche data/questions.jsonl resultats/recherche.jsonl`. Commit 3b634b7.
+- **Résultats** :
+
+  | config | rappel@1 | rappel@5 | rappel@10 | MRR |
+  |---|---|---|---|---|
+  | bm25_symbole | 0,088 | 0,206 | 0,382 | 0,143 |
+  | dense_symbole | 0,265 | 0,471 | 0,676 | 0,368 |
+  | rrf_symbole | 0,294 | 0,529 | 0,588 | 0,382 |
+  | bm25_fenetre | 0,029 | 0,088 | 0,176 | 0,056 |
+  | dense_fenetre | 0,118 | 0,265 | 0,353 | 0,180 |
+  | rrf_fenetre | 0,147 | 0,265 | 0,412 | 0,201 |
+
+- **Hypothèse 1 (méthode)** : ordre RRF > e5 > BM25 **confirmé** ; écarts **confirmés** (RRF − BM25 =
+  +32 points pour ≈ +25 prédits ; RRF − e5 = +5,9 points pour ≈ +5 prédits). Niveaux **réfutés** : tous
+  surestimés d'environ 15 à 25 points (BM25 20,6 % au lieu de 40–50 % ; e5 47,1 % au lieu de 60–70 % ;
+  RRF 52,9 % au lieu de 65–75 %). Question par question (top 5, symbole), RRF gagne contre e5 sur 4 questions
+  (Q10, Q25, Q31, Q33) et perd sur 2 (Q08, Q32) : un écart net de 2 questions sur 34, non significatif.
+  Le risque annoncé est visible au rang 10 : RRF 58,8 % contre e5 67,6 %.
+- **Hypothèse 2 (BM25 par type)** : classement **confirmé** (parametre le meilleur, exception le pire).
+  Niveaux **réfutés** pour parametre (57 % au lieu de 85–100 %), defaut (14 % au lieu de ≈ 50 %) et
+  comparaison (17 % au lieu de ≈ 35 %) ; **confirmés** pour reformulation (14 %) et exception (0 %).
+  Rangs BM25 des questions parametre : Q01 1, Q02 1, Q23 3, Q21 4, Q03 7, Q04 8, Q22 hors du top 10.
+- **Hypothèse 3 (découpage)** : **confirmée** pour e5 (+21 points) et RRF (+26) ; un peu en dessous pour
+  BM25 (+12). Exception : sur `comparaison`, dense_fenetre (67 %) bat dense_symbole (50 %).
+- **Questions jamais retrouvées dans le top 10, toutes configurations (9/34)** : Q05, Q13, Q16, Q27, Q28,
+  Q29, Q34, Q35, Q36, dont 4 des 7 `reformulation`.
+- **Interprétation** :
+  1. *Pourquoi BM25 rate des questions qui nomment la fonction.* Notre tokenisation garde l'identifiant
+     complet du passage (`pint.unitregistry.get_group`) et ses morceaux (`get`, `group`), mais pas son
+     dernier composant seul (`get_group`). Le `get_group` de la question ne correspond donc à aucun
+     jeton entier : seuls les morceaux génériques comptent, et ils apparaissent partout. Pour Q03, BM25 renvoie
+     `EvalTreeNode.evaluate` et `SystemRegistry` ; pour Q22 (« Quantity.to »), le morceau `to` est présent
+     dans presque tous les passages et les mots « contexte » attirent `ContextRegistry`. Les mots français
+     de la question n'apportent rien face à une documentation en anglais.
+  2. *Pourquoi tout est plus bas que prévu.* La métrique est stricte : un passage n'est pertinent que s'il
+     porte exactement le symbole de la preuve. Or plusieurs échecs renvoient un passage sur le bon sujet,
+     mais sous un autre symbole. Q05 (default_as_delta) renvoie `NonMultiplicativeRegistry`, dont la
+     docstring décrit justement `default_as_delta` ; Q36 renvoie `pint.Context` au lieu de
+     `UnitRegistry.context`. Une partie des échecs vient donc de preuves trop étroites, et pas de la recherche.
+  3. *Pourquoi les reformulations échouent.* e5 se laisse attirer par un mot proche : « converties » (Q16)
+     ramène `DimensionalityError` et `Converter` au lieu de `is_compatible_with` ; « ajouter au registre »
+     (Q34) ramène `register_unit_format` au lieu de `define`. Le sens général est capté, pas la fonction exacte.
+  4. *Pourquoi la fenêtre aide les comparaisons.* Les membres de `UnitRegistry` sont rangés par ordre
+     alphabétique dans le corpus : `context` est voisin de `convert`, `enable_contexts` n'est pas loin. Une
+     fenêtre de 120 mots contient parfois les deux fonctions comparées (Q31, Q33 retrouvées seulement en
+     fenêtre). C'est un effet de l'ordre du corpus plus qu'un avantage général du découpage.
+- **Décision** :
+  - Pour la génération (lot 4), on garde **rrf_symbole** avec 5 passages : meilleur rappel@5 (52,9 %) et
+    meilleur MRR (0,382).
+  - Pour l'agent (lot 5), qui peut chercher plusieurs fois, l'outil de recherche renverra le top 10 de
+    **dense_symbole** (67,6 % au rang 10, contre 58,8 % pour RRF).
+  - Correction à tester avant la génération : ajouter le dernier composant de chaque identifiant comme jeton
+    BM25 (`get_group`, `load_definitions`), puis remesurer. Hypothèse : BM25 gagne au moins 2 questions
+    `parametre` (Q03, Q04).
+  - Annotations : Q05 et Q36 ont une preuve trop étroite. Si on les élargit (`NonMultiplicativeRegistry` pour
+    Q05, `pint.Context` pour Q36), on le fera dans un commit séparé, en le notant ici, et on recalculera les
+    deux versions du rappel pour ne pas améliorer le score en cachette.
+  - Les 9 questions jamais retrouvées sont les premiers candidats de l'analyse d'erreurs (lot 7).
