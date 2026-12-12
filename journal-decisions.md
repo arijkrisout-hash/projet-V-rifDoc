@@ -103,10 +103,10 @@ qu'une hypothèse confirmée.
   - **Hypothèse sur la température élevée ($T = 0{,}8$) — partiellement confirmée :** `pass@5` atteint bien son maximum à $T = 0{,}8$ (`0,200`, soit 3 tâches résolues sur 15), mais l'écart avec `pass@1` (`0,093`) est de **`+10,7` points** (en deçà des `+15` points annoncés), et `pass@1` **progresse** au lieu de reculer parce que la variance permet d'échapper aux biais déterministes du modèle.
   - **Enseignement pour la suite (Lots 4 et 5) :** Le plafond de `pass^5 = 0,067` montre qu'un modèle de 1,7B sans documentation ni exécution reste trop fragile pour une génération en un seul coup ; l'ajout d'extraits ciblés de documentation Pint (RAG) puis d'une boucle d'exécution/correction est indispensable.
 
-  ## 2026-12-12 · Arij · Lot 2 : résultats de la perplexité et du test vrai / inventé
+## 2026-12-12 · Arij · Lot 2 : résultats de la perplexité et du test vrai / inventé
 - **Expérience** : `py scripts/perplexite.py` (SmolLM2-135M, transformers 5.27.0, float32, CPU i5-1335U),
   fenêtres de 512 tokens, 5 988 tokens prédits par catégorie ; 22 paires vrai / inventé
-  (`data/vrai_faux_paires.jsonl`). Commit : <git rev-parse --short HEAD>.
+  (`data/vrai_faux_paires.jsonl`). Commit : 781a604.
 - **Résultats** (`py evaluer.py ppl resultats/ppl.jsonl resultats/vrai_faux.jsonl`) :
 
   | catégorie | NLL moy. (nats/token) | perplexité |
@@ -122,19 +122,30 @@ qu'une hypothèse confirmée.
 - **Calcul à la main (3 tokens, `resultats/ppl_exemple_3_tokens.json`)** : contexte « Return : »,
   ln p = −10,077 (« py »), −1,745 (« : »), −8,242 (« const ») ; somme −20,065 ; moyenne −6,688 ;
   exp(6,688) ≈ 803, identique à la valeur calculée par le script (802,86).
-- **Hypothèse confirmée ou réfutée ?** <à écrire : ce que tu avais prédit, ce qui s'est vérifié ou non>
-- **Interprétation** : <à écrire avec tes mots : pourquoi le code est le plus prévisible, pourquoi le
-  français passe devant les docstrings (piste Wikipédia vue à l'entraînement ; balises Sphinx `:py:const:`
-  restées dans les docstrings), et ce que 7/22 et 6/22 disent de la détection d'hallucinations par la seule
-  probabilité>
+- **Hypothèse** : aucune prédiction chiffrée n'a été consignée avant cette mesure (oubli de notre part) ; on ne
+  peut donc pas parler de confirmation. Nous l'avons corrigé pour les expériences suivantes (lot 4).
+- **Interprétation** :
+  1. Le code est le plus prévisible (6,88) : il est très répétitif (`import pint`, `ureg = pint.UnitRegistry()`,
+     mots-clés, indentation) et ce type de code abonde dans les données d'entraînement.
+  2. Le français (8,23) est plus prévisible que les docstrings de pint (11,93), alors que SmolLM2 est surtout
+     entraîné en anglais. Deux causes probables : le texte vient de Wikipédia, très présente dans les données
+     d'entraînement ; et les docstrings contiennent des noms rares (`UnitsContainer`, `non_int_type`), des
+     listes de paramètres et des balises Sphinx restées après le nettoyage (l'exemple à 3 tokens tombe sur
+     `:py:const:`, avec une perplexité de 803 sur ces 3 tokens).
+  3. Le vrai nom d'API n'est préféré que dans 7 paires sur 22, et 6 sur 22 à longueur égale (moyenne par token) :
+     ce n'est donc pas un effet de longueur. Les noms inventés gagnent quand ils sont le mot qu'on écrirait
+     spontanément (`simplify`, `with_units`, `set_default_registry`) : le modèle mesure ce qui est plausible en
+     Python et en anglais, pas ce qui existe dans pint. La probabilité seule ne permet pas de détecter une
+     API inventée, elle ferait même moins bien que le hasard.
 - **Limites** : texte français probablement présent dans les données d'entraînement ; le contexte des paires
   d'exceptions (`(1 * ureg.m).to("s")`) lève lui-même une DimensionalityError ; un seul petit modèle.
-- **Décision** : <à écrire : par exemple, nettoyer les balises Sphinx du corpus API ? s'appuyer sur
-  l'introspection plutôt que sur la probabilité pour détecter les noms inventés ?>
+- **Décision** : pour vérifier qu'un symbole existe, l'agent (lot 5) s'appuiera sur l'introspection de pint
+  (`signature`, `lister_membres`), jamais sur la probabilité du modèle. Amélioration possible du corpus,
+  non faite faute de temps : retirer les balises Sphinx (`:py:const:`, `:class:`) des docstrings de l'API.
 
 
 
-  ## 2026-12-12 · Arij · Lot 4 : hypothèses avant la mesure de la recherche
+## 2026-12-12 · Arij · Lot 4 : hypothèses avant la mesure de la recherche
 - **Configuration** : découpage par symbole (morceaux ≤ 200 mots) contre fenêtre de 120 mots
   (chevauchement 40) glissant sur le corpus mis bout à bout ; BM25 (tokenisation coupée sur « . » et « _ »),
   multilingual-e5-small (préfixes query:/passage:, nom + signature encodés), RRF k = 60 ; 34 questions avec preuve.
@@ -213,7 +224,7 @@ qu'une hypothèse confirmée.
     deux versions du rappel pour ne pas améliorer le score en cachette.
   - Les 9 questions jamais retrouvées sont les premiers candidats de l'analyse d'erreurs (lot 7).
 
-  ## 2026-12-12 · Arij · Lot 4 : correction de la tokenisation BM25 (jetons v2)
+## 2026-12-12 · Arij · Lot 4 : correction de la tokenisation BM25 (jetons v2)
 - **Hypothèse (décision de l'entrée précédente)** : ajouter le dernier composant des identifiants comme
   jeton BM25 fera gagner au moins 2 questions `parametre` (Q03, Q04).
 - **Expérience** : `py scripts/recherche.py --jetons v2 --ajouter` ; les configs `_jetonsv2` sont mesurées
@@ -230,7 +241,7 @@ qu'une hypothèse confirmée.
 - **Décision** : la v2 devient la tokenisation par défaut ; la génération (lot 4) utilisera
   **rrf_symbole_jetonsv2** (rappel@5 52,9 %, MRR 0,429).
 
-  ## 2026-12-12 · Arij · Lot 4 : expérience de paramètre, constante k de RRF
+## 2026-12-12 · Arij · Lot 4 : expérience de paramètre, constante k de RRF
 - **Pourquoi ce paramètre** : RRF est la meilleure méthode (rappel@5 52,9 %) ; k = 60 est la valeur proposée
   par Cormack et al. (2009), jamais vérifiée sur nos données. k règle le poids des premiers rangs : petit k,
   le 1er rang de chaque méthode domine ; grand k, la fusion récompense l'accord entre les deux classements.
