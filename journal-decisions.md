@@ -131,3 +131,20 @@ qu'une hypothèse confirmée.
   d'exceptions (`(1 * ureg.m).to("s")`) lève lui-même une DimensionalityError ; un seul petit modèle.
 - **Décision** : <à écrire : par exemple, nettoyer les balises Sphinx du corpus API ? s'appuyer sur
   l'introspection plutôt que sur la probabilité pour détecter les noms inventés ?>
+
+
+
+  ## 2026-12-12 · Arij · Lot 4 : hypothèses avant la mesure de la recherche
+- **Configuration** : découpage par symbole (morceaux ≤ 200 mots) contre fenêtre de 120 mots
+  (chevauchement 40) glissant sur le corpus mis bout à bout ; BM25 (tokenisation coupée sur « . » et « _ »),
+  multilingual-e5-small (préfixes query:/passage:, nom + signature encodés), RRF k = 60 ; 34 questions avec preuve.
+- **Hypothèse 1 (méthode)** : rappel@5 BM25 40–50 %, e5 60–70 %, RRF 65–75 %. RRF ≈ +25 points sur BM25,
+  ≈ +5 sur e5 (1 ou 2 questions : non significatif, à vérifier question par question). Risque : RRF peut
+  faire sortir un bon passage d'e5 quand BM25 ne renvoie que du bruit.
+- **Hypothèse 2 (types)** : BM25 fort sur `parametre` (85–100 %, l'identifiant est dans la question),
+  moyen sur `defaut` (≈ 50 %) et `comparaison` (≈ 35 %), faible sur `reformulation` (0–30 %) et surtout
+  `exception` (0–15 % : docstrings de 7 à 11 mots en anglais, aucune question ne nomme la classe d'erreur).
+- **Hypothèse 3 (découpage)** : le découpage par symbole gagne de 15 à 25 points en rappel@5 (docstring
+  médiane de 18 mots : une fenêtre de 120 mots mélange plusieurs symboles mais n'en porte qu'un), surtout
+  pour e5 et sur les questions `exception` et `comparaison`.
+- **Commande** : `py scripts/recherche.py` puis `py evaluer.py recherche data/questions.jsonl resultats/recherche.jsonl`.
