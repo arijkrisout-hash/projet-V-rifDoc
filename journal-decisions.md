@@ -257,3 +257,39 @@ qu'une hypothèse confirmée.
   34 questions, donc la fusion ne dépend plus finement de k dans cette zone.
 - **Décision** : on garde k = 60 ; configuration finale de recherche pour la génération :
   **rrf_symbole_jetonsv2, k = 60**.
+
+
+## 2026-12-12 · Arij · Lot 3 : résultats de la quantification Q4_K_M contre Q8_0
+- **Expérience** : `py scripts/quantification.py` (qwen3:1.7b = Q4_K_M, qwen3:1.7b-q8_0 = Q8_0 ; mêmes prompt
+  et options que `decodage_taches.py` : T = 0, num_predict 160, num_ctx 1024, 6 threads ; 15 tâches × 5 essais ;
+  i5-1335U, 16 Go, sans GPU). Résultats : `resultats/quantif.jsonl`, `resultats/taches_quantif.jsonl` ;
+  pass@1 recalculé par `py evaluer.py taches data/taches.jsonl resultats/taches_quantif.jsonl --rejouer --k 5`
+  (0 désaccord).
+- **Résultats** :
+
+  | | Q4_K_M | Q8_0 |
+  |---|---|---|
+  | mémoire mesurée (Ollama /api/ps) | 1,43 Gio | 2,23 Gio |
+  | mémoire théorique des poids | 1,15 Gio | 2,01 Gio |
+  | débit de génération (médiane) | 20,1 tokens/s | 14,6 tokens/s |
+  | lecture du prompt (médiane) | 1 987 tokens/s | 1 468 tokens/s |
+  | latence médiane / p95 | 5,0 s / 8,1 s | 6,6 s / 12,4 s |
+  | pass@1 / pass@5 | 0,067 / 0,067 | 0,080 / 0,133 |
+
+- **Calcul à la main** : 2 031 739 904 paramètres × 4,85 bits / 8 = 1,23 × 10⁹ octets = 1,15 Gio (Q4_K_M) ;
+  × 8,5 bits / 8 = 2,16 × 10⁹ octets = 2,01 Gio (Q8_0 : blocs de 32 poids sur 8 bits + une échelle fp16).
+  L'écart avec la mesure (+0,28 et +0,22 Gio) correspond surtout au cache KV : 2 × 28 couches × 8 têtes KV ×
+  128 × 2 octets ≈ 112 Kio par token, soit ≈ 0,11 Gio pour 1 024 tokens ; le reste vient des tampons de calcul.
+- **Contrôle** : le pass@1 de Q4_K_M (0,067) est identique à celui du décodage à T = 0 (entrée du 11/12) :
+  la mesure se reproduit d'un script à l'autre.
+- **Interprétation** :
+  1. La qualité ne change pas : 0,080 contre 0,067, soit un seul essai réussi de plus sur 75. Ce n'est pas
+     significatif. Doubler la précision des poids n'aide pas ce petit modèle sur nos tâches.
+  2. Q4_K_M occupe 36 % de mémoire en moins et génère 38 % plus vite. Sur processeur, la génération est
+     limitée par la lecture des poids en mémoire : des poids plus petits se lisent plus vite. Le gain observé
+     (×1,38) reste inférieur au rapport des tailles (8,5 / 4,85 = ×1,75), car décompresser les blocs K-quant de
+     Q4_K_M demande plus de calcul que ceux de Q8_0.
+  3. À T = 0, Q8_0 a pass@5 (0,133) > pass@1 (0,080) : une tâche a réussi sur certains essais seulement.
+     Ollama n'est donc pas parfaitement déterministe à température nulle (arrondis des calculs en parallèle).
+- **Décision** : on garde **Q4_K_M** pour la génération (lot 4) et l'agent (lot 5) : même qualité, moins de
+  mémoire, plus rapide.
