@@ -1,0 +1,193 @@
+Le Système international d'unités (abrégé SI) est le système décimal international d'unités de mesure adopté officiellement en 1960, dérivé du système métrique institué en France en 1795. Il constitue le système d'unités légal dans la plupart des pays du monde. Le Bureau international des poids et mesures (BIPM), rassemblant des délégués des États membres de la Convention du Mètre, créée le 20 mai 1875, en est le garant et décide de son évolution, tous les quatre ans, à Paris. Depuis sa création, le SI a évolué pour accompagner les progrès scientifiques et technologiques, notamment par une révision majeure en 2018, qui définit les sept unités de base à partir de constantes physiques fondamentales.
+
+Le SI est un système cohérent d'unités de mesure commençant par sept unités de base : la seconde (symbole s, unité de temps), le mètre (m, longueur), le kilogramme (kg, masse), l'ampère (A, courant électrique), le kelvin (K, température thermodynamique), la mole (mol, quantité de matière) et la candela (cd, intensité lumineuse). De plus le système accueille des unités cohérentes, pour un nombre illimité de grandeurs supplémentaires, appelées unités dérivées cohérentes. Vingt-deux unités dérivées cohérentes ont reçu des noms et des symboles spéciaux. Les sept unités de base et les vingt-deux unités dérivées cohérentes portant des noms et des symboles spéciaux peuvent être utilisées en combinaison pour exprimer d'autres unités dérivées cohérentes. Étant donné que les tailles des unités cohérentes ne conviennent qu'à certaines applications et pas à d'autres, le SI fournit vingt-quatre préfixes qui, ajoutés au nom et au symbole d'une unité cohérente, produisent vingt-quatre unités SI supplémentaires (non cohérentes) pour la même grandeur ; ces unités non cohérentes sont toujours des multiples et sous-multiples décimaux (c'est-à-dire des puissances de dix) de l'unité cohérente.
+
+Histoire
+Devant la profusion des unités de poids et mesures existant dans tous les pays d'Europe au Moyen Âge, un mouvement se dessine dès le milieu du XVIe siècle pour trouver une mesure universelle au sens de « commune aux peuples européens ». Deux voies sont possibles, soit la longueur du pendule battant la seconde, soit un nouveau système décimal de mesure basé sur la circonférence de la Terre. En France ce dernier l’emporte et la loi du 18 germinal an III (7 avril 1795) institue le système métrique décimal, s'appuyant sur l’unité de longueur, définie comme la dix-millionième partie du quart du méridien terrestre, et l’unité de masse, qui en est déduite comme celle d’un décimètre cube d’eau distillée. Une valeur provisoire est donnée au mètre, exprimée en toises, puis définitive en 1799, après la mesure d'un arc de méridien entre Dunkerque et Barcelone entreprise par Jean-Baptiste Delambre et Pierre Méchain, entre 1792 et 1799.
+
+Le système métrique, bien que conçu par des savants, était essentiellement à l'usage du grand public. Des systèmes d'unités parallèles destinés à un usage scientifique se sont développés. Il s’agit d’abord de systèmes tridimensionnels, comme les systèmes CGS (en électricité), MKS (en mécanique) ou MTS en France. Des sous-systèmes sont ensuite apparus : CGS électrostatique (centimètre, gramme, seconde et franklin), CGS électromagnétique (centimètre, gramme, seconde et biot) ou MKSA de Giovanni Giorgi (mètre, kilogramme, seconde et ampère). En 1875, une conférence internationale se réunit à Paris, sanctionnée par la signature de la convention du Mètre qui crée un Bureau international des poids et mesures et permet la réalisation des prototypes internationaux des mètre et kilogramme, et accompagne les besoins des différentes branches scientifiques pour faire évoluer et converger les divers systèmes d’unités vers un système unifié et cohérent créé en 1960. Des unités sont redéfinies après 1960 pour tenir compte des différents progrès de la science. En 2018 intervient une refonte complète du système, où toutes les unités sont désormais exprimées en fonction des constantes fondamentales.
+
+Nomenclature du système international d'unités
+Selon le Vocabulaire international de métrologie (VIM), le Système international d'unités est basé sur le Système international des grandeurs (ISQ, pour International System of Quantities) (longueur, masse, temps, courant électrique, température thermodynamique, quantité de matière et intensité lumineuse)[1], leurs noms et symboles, y compris une série de préfixes, ainsi que les règles relatives à leur utilisation, adopté par la Conférence générale des poids et mesures (CGPM). Il comprend un ensemble d'unités de base, d'unités dérivées et de multiplicateurs à base décimale qui sont utilisés comme préfixes[2],[3]. La Conférence générale des poids et mesures, rassemblant des délégués des États membres de la Convention du Mètre, décide de leur évolution et se réunit tous les quatre ans à Paris depuis 1971, hormis en 2014 où, de façon exceptionnelle, la 25e réunion de la CGPM a lieu trois ans après la 24e réunion (2011)[4].
+
+Le SI est cohérent, constitué de peu d'unités de base, distinctes, indépendantes et qui peuvent être reproduites et réalisées partout dans le monde, et d'unités dérivées obtenues en combinant les unités de base, sans constantes multiplicatives.
+
+La norme internationale ISO 80000-1:2022[5] décrit les unités du Système international et les recommandations pour l'emploi de leurs multiples et de certaines autres unités.
+
+Constantes fondamentales
+Le Système international est défini à partir de sept constantes fondamentales choisies. À partir des valeurs fixées de ces sept constantes, exprimées en unités SI, il est possible de déduire toutes les unités du système. La valeur numérique de chacune des sept constantes définissant le SI n’a pas d’incertitude. Les sept constantes définissant le SI sont les suivantes[Br 1].
+
+Lors de la 26e CGPM (2018), le SI a été révisé. À compter du 20 mai 2019, le SI est le système d'unités dans lequel sept constantes physiques ont des valeurs fixes. Ces sept constantes fondamentales sont la fréquence de transition hyperfine du césium 133, la vitesse de la lumière dans le vide, la constante de Planck, la charge élémentaire, la constante de Boltzmann, la constante d'Avogadro et l'Efficacité lumineuse, telles que définies dans l'édition actuelle de la Brochure SI publiée par le Bureau international des poids et mesures (BIPM) et disponible sur le site web du BIPM. À partir de ces constantes et de leurs valeurs, et conformément à l'ISQ, les définitions des unités de base du SI sont déduites[Jed 1],[Br 1],[M 1] :
+
+Grandeur	Dimension
+(symbole)	Unité	Symb.	Definition
+Longueur	
+𝖫
+mètre	m	Elle est définie en prenant la valeur numérique fixe de la vitesse de la lumière dans le vide, c, égale à 299 792 458 m/s, où la seconde (s) est définie en fonction de la fréquence du césium 
+Δ
+ν
+C
+s
+Courant électrique	
+𝖨
+ampère	A	Elle est définie en prenant comme valeur numérique fixe de la charge élémentaire, e, la valeur de 1,602176634 × 10-19 lorsqu'elle est exprimée en unité C, qui est égale à A s, où la seconde est définie en fonction de 
+Δ
+ν
+C
+s
+Intensité lumineuse	
+𝖩
+candela	cd	Elle est définie en prenant la valeur numérique fixe de l'efficacité lumineuse du rayonnement monochromatique de fréquence 540 × 1012 Hz, 
+K
+c
+d
+, égale à 683 lorsqu'elle est exprimée en lm W-1, qui est égale à cd sr W-1, ou cd sr kg-1 m-2 s3, où le kilogramme, le mètre et la seconde sont définis en fonction de h, c, et 
+Δ
+ν
+C
+s
+Masse	
+𝖬
+kilogramme	kg	Elle est définie en prenant la valeur numérique fixe de la constante de Planck, h, comme étant 6,626 070 15 × 10−34 lorsqu'elle est exprimée en J s, qui est égale à kg m2 s-1, où le mètre et la seconde sont définis en fonction de c et 
+Δ
+ν
+C
+s
+Quantité de matière	
+𝖭
+mole	mol	Une mole contient exactement 6,022 140 76 × 1023 entités élémentaires. Ce nombre est la valeur numérique fixe de la constante d'Avogadro, NA, lorsqu'elle est exprimée en mol-1 et est appelé le nombre d'Avogadro
+Température thermodynamique	
+Θ
+kelvin	K	Elle est définie en prenant la valeur numérique fixe de la constante de Boltzmann k comme étant 1,380 649 × 10−23 lorsqu'elle est exprimée en J K-1, qui est égale à kg m2 s-2 K-1, où le kilogramme, le mètre et la seconde sont définis en fonction de h, c et 
+Δ
+ν
+C
+s
+Temps	
+𝖳
+seconde	s	Elle est définie en prenant la valeur numérique fixe de la fréquence césium ΔνCs, la fréquence de transition hyperfine de l’état fondamental de l’atome de césium 133 non perturbé, 
+Δ
+ν
+C
+s
+, égale à 9 192 631 770 lorsqu'elle est exprimée en Hz, qui est égale à s-1
+Unités dérivées
+Article détaillé : Unité dérivée du Système international.
+Les unités dérivées dans le SI sont formées par les puissances, les produits ou les quotients des unités de base et sont potentiellement illimitées en nombre[6],[7]. Les unités dérivées sont associées à des grandeurs dérivées ; par exemple, la vitesse est une grandeur dérivée des grandeurs de base du temps et de la longueur, et l'unité SI dérivée est donc le mètre par seconde (symbole m/s). Les dimensions des unités dérivées peuvent être exprimées en fonction des dimensions des unités de base.
+
+Des combinaisons d'unités de base et d'unités dérivées peuvent être utilisées pour exprimer d'autres unités dérivées. Par exemple, l'unité SI de force étant le newton (N) et celle d'énergie le joule (J), l'unité SI de pression, le pascal (Pa), est identique au newton par mètre carré (N/m2) et au joule par mètre cube (J/m3)[8].
+
+Les 22 unités dérivées du SI ayant un nom spécial et un symbole particulier[7]
+Nom	Symbole	Grandeur	En unité SI	Alternative
+radian[N 1]	rad	angle	m/m	1
+stéradian[N 1]	sr	angle solide	m2/m2	1
+hertz	Hz	fréquence	s−1	
+newton	N	force, poids	kg m s−2	
+pascal	Pa	pression, contrainte	kg m−1 s−2	N/m2
+joule	J	énergie, travail	kg m2 s−2	N m = Pa m3
+watt	W	puissance, flux énergétique	kg m2 s−3	J/s
+coulomb	C	charge électrique	s A	
+volt	V	potentiel électrique (tension électrique), f.é.m.	kg m2 s−3 A−1	W/A = J/C
+farad	F	capacité électrique	kg−1 m−2 s4 A2	C/V
+ohm	Ω	résistance, impédance, réactance	kg m2 s−3 A−2	V/A
+siemens	S	conductance électrique	kg−1 m−2 s3 A2	Ω−1
+weber	Wb	flux magnétique	kg m2 s−2 A−1	V s
+tesla	T	induction magnétique	kg s−2 A−1	Wb/m2
+henry	H	inductance	kg m2 s−2 A−2	Wb/A
+degré Celsius	°C	température Celsius	K[N 2]	
+lumen	lm	flux lumineux	cd sr	cd sr
+lux	lx	éclairement lumineux	cd sr m−2	lm/m2
+becquerel	Bq	radioactivité (désintégrations par seconde)	s−1	
+gray	Gy	dose absorbée (de rayonnement ionisant)	m2 s−2	J/kg
+sievert	Sv	dose équivalente (de rayonnement ionisant)	m2 s−2	J/kg
+katal	kat	catalyse	mol s−1	
+Notes
+ Le radian et le stéradian sont définis comme des unités dérivées sans dimension.
+Pour une différence ou un écart de température, la valeur est la même qu'elle soit donnée en degrés Celsius ou en kelvins[7].
+Préfixes
+Article détaillé : Préfixes du Système international d'unités.
+Des préfixes officiels permettent de désigner les unités multiples et sous-multiples d'une unité. Par exemple, le sous-multiple du mètre valant 0,01 m est appelé centimètre (symbole cm) puisque le préfixe correspondant à 10−2 est centi-.
+
+Cette section est un extrait de Préfixes du Système international d'unités § Liste.modifier.
+Préfixes du Système international d'unités et nombres correspondants[9]
+Préfixe[10]	Nombre correspondant
+Nom	Symbole	Date	Puissance	Notation décimale	Nom du nombre
+de 10	de 1 000	Échelle longue[11]	Échelle courte
+Quetta	Q	2022	1030	1 00010	1 000 000 000 000 000 000 000 000 000 000	Quintillion	Nonillion
+Ronna	R	2022	1027	1 0009	1 000 000 000 000 000 000 000 000 000	Quadrilliard	Octillion
+Yotta	Y	1991	1024	1 0008	1 000 000 000 000 000 000 000 000	Quadrillion	Septillion
+Zetta	Z	1991	1021	1 0007	1 000 000 000 000 000 000 000	Trilliard	Sextillion
+Exa	E	1975	1018	1 0006	1 000 000 000 000 000 000	Trillion[12]	Quintillion
+Péta	P	1975	1015	1 0005	1 000 000 000 000 000	Billiard	Quadrillion
+Téra	T	1960	1012	1 0004	1 000 000 000 000	Billion[12]	Trillion
+Giga	G	1960	109	1 0003	1 000 000 000	Milliard	Billion
+Méga	M	1960	106	1 0002	1 000 000	Million
+Kilo	k	1795	103	1 0001	1 000	Millier
+Hecto	h	1795	102	1 0002/3	100	Centaine
+Déca	da	1795	101	1 0001/3	10	Dizaine
+(aucun)	—	—	100	1 0000	1	Unité
+Déci	d	1795	10−1	1 000−1/3	0,1	Dixième
+Centi	c	1795	10−2	1 000−2/3	0,01	Centième
+Milli	m	1795	10−3	1 000−1	0,001	Millième
+Micro	µ	1960[13]	10−6	1 000−2	0,000 001	Millionième
+Nano	n	1960	10−9	1 000−3	0,000 000 001	Milliardième[12]	Billionième
+Pico	p	1960	10−12	1 000−4	0,000 000 000 001	Billionième	Trillionième
+Femto	f	1964	10−15	1 000−5	0,000 000 000 000 001	Billiardième	Quadrillionième
+Atto	a	1964	10−18	1 000−6	0,000 000 000 000 000 001	Trillionième	Quintillionième
+Zepto	z	1991	10−21	1 000−7	0,000 000 000 000 000 000 001	Trilliardième	Sextillionième
+Yocto	y	1991	10−24	1 000−8	0,000 000 000 000 000 000 000 001	Quadrillionième	Septillionième
+Ronto	r	2022	10−27	1 000−9	0,000 000 000 000 000 000 000 000 001	Quadrilliardième	Octillionième
+Quecto	q	2022	10−30	1 000−10	0,000 000 000 000 000 000 000 000 000 001	Quintillionième	Nonillionième
+Unités hors SI acceptées pour être utilisées avec le SI
+Le SI fournit la référence internationalement reconnue à partir de laquelle toutes les autres unités sont définies. Les unités SI cohérentes présentent l'avantage important de ne pas nécessiter de conversion lorsque des valeurs particulières sont insérées dans des équations de grandeurs. Il est toutefois reconnu que certaines unités hors SI sont largement utilisées et devraient continuer à l'être pendant de nombreuses années. Par conséquent, le CIPM a accepté certaines unités non SI pour être utilisées avec le SI[Br 2].
+
+Grandeur	Nom de l'unité	Symbole de l'unité	Valeur en unités SI
+Temps	minute	min	1 min = 60 s
+heure	h	1 h = 60 min = 3 600 s
+jour	d	1 d = 24 h = 86 400 s
+Longueur	unité astronomique	au	1 au = 149 597 870 700 m
+Angle plan et de phase	degré	°	1° = (
+π
+/180) rad
+minute	'	1' = (1/60)° = (
+π
+/10 800) rad
+seconde	"	1" = (1/60)' = (
+π
+/648 000) rad
+Superficie	hectare	ha	1 ha = 1 hm2 = 104 m2
+Volume	litre	l, L	1 l = 1 L = 1 dm3 = 103 cm3 = 10−3 m3
+Masse	tonne	t	1 t = 103 kg
+dalton	Da	1 Da = 1,660 539 040 (20) × 10−27 kg
+Énergie	électronvolt	eV	1 eV = 1,602 176 634 × 10−19 J
+Grandeurs logarithmiques	néper	Np	
+bel	B	
+decibel	dB	
+Il existe de nombreuses autres unités hors SI, qui présentent un intérêt historique ou qui sont encore utilisées dans des domaines spécifiques (par exemple, le baril de pétrole) ou dans certains pays (le pouce, le pied et le yard). Le CIPM ne voit aucune raison de continuer à utiliser ces unités dans les travaux scientifiques et techniques modernes. Cependant, il est clairement important de pouvoir rappeler la relation entre ces unités et les unités SI correspondantes, et cela restera vrai pendant de nombreuses années[14].
+
+Règles orthographiques et typographiques
+Les principes de l'écriture des nombres, des grandeurs, des unités et des symboles forment ce que l'on peut appeler la « grammaire » du Système international d'unités. Les références normatives sont le Bureau international des poids et mesures[15], la norme internationale ISO 80000-1:2022[16] et, en France, le fascicule de documentation de l'AFNOR : FD X02-003 de mai 2013[17].
+
+Les unités ne peuvent être désignées que par leur nom (pouvant varier d'une langue à une autre) ou par leur symbole (international, indépendant de la langue). Il ne faut pas mélanger les symboles et les noms des unités. On écrit, correctement, « newton par kilogramme » ou « N/kg » mais jamais « newton par kg », « newton/kg », « newton/kilogramme », ni « km/heure ». Sont prohibées les abréviations telles que « sec » pour la seconde (s), « mn » pour la minute (min) ou « cc » pour le centimètre cube (cm3).
+
+Le nom des unités écrit en entier est un nom commun : même si l'unité dérive d'un nom propre, la première lettre du nom d'une unité est donc toujours une minuscule (contrairement à son symbole) ; en toutes lettres, le nom d'une unité prend la marque du pluriel. On écrit ainsi « trois ampères », « deux teslas ».
+
+Note : contrairement au cas du kelvin, le nom du degré Celsius (°C) est composé, c'est alors la première lettre du mot « degré » qui prend la minuscule et la marque du pluriel. On écrit ainsi « deux degrés Celsius ».
+
+Les symboles des unités (mais pas leurs noms) commencent quant à eux par une majuscule si le nom de l'unité provient d'un nom propre, et une minuscule dans le cas contraire[18],[19]. Ainsi, on peut comparer les symboles du pascal (Pa) et de la seconde (s). La seule exception à cette règle est le symbole du litre, qui peut s'écrire au choix « l » ou « L », pour éviter les confusions avec le chiffre 1 ou la lettre i majuscule (I) selon les polices de caractères utilisées[20]. Les symboles des unités sont toujours écrits en caractères romains[18] quelle que soit la police du texte où ils figurent : ils ne sont pas mis en italique ; ils sont grammaticalement invariables et ne sont pas suivis d'un point (sauf nécessité typographique, par exemple en fin de phrase)[18].
+
+Toutes les unités, toujours à droite de la valeur, sont par convention séparées de la valeur par une espace insécable, exceptions faites des symboles des unités sexagésimales d'angle, par exemple : 40° 16′ 25″ (symboles prime ′ pour les minutes et double prime ″ pour les secondes) et des degrés d'alcool, par exemple : alcool à 90°[21]). Ainsi, on écrit « 30 cm » mais pas « 30cm » ; de même, on écrit « 30,2 °C » mais pas « 30,2°C » ni « 30,2 ° C », le symbole °C étant composé du « ° » et du « C » qui sont, eux deux, indissociables.
+
+Les notations de la division et de la multiplication s'appliquent aux symboles des unités dérivées. Ainsi on peut écrire le symbole du mètre par seconde « m⋅s-1 » ou « m/s » et celui du kilowatt-heure « kW h » ou « kW⋅h ». Lorsque deux unités sont multipliées, on utilise, entre les symboles, un point à mi-hauteur centré [⋅][a] ou une espace, pour distinguer certains préfixes de symboles d'unités. En ce qui concerne la division, tout ce qui est affecté d'un exposant négatif est énoncé à la suite de la barre oblique ou du mot « par » : ainsi, l'unité SI de vitesse est le mètre par seconde (m/s), la forme « mètre seconde » étant incorrecte (elle désignerait le produit d'une distance par une durée). Pour éviter les notations ambiguës, on n'utilise jamais plus d'une barre oblique dans le symbole d'une unité (A/m/s, qui correspond à l'ampère par mètre par seconde, A⋅m-1⋅s-1, pourrait être pris pour A/(m/s), qui correspond à l'ampère seconde par mètre, A⋅s⋅m-1 ou A⋅s/m)[22]. Ainsi la conductivité thermique s'exprime par le watt mètre par mètre carré kelvin, W ⋅ m/(m2 ⋅ K), ou par le watt par mètre kelvin, W/(m ⋅ K).
+
+En cas de produit d'unités, on utilise dans le nom de l'unité dérivée un tiret ou une espace. Ainsi, les bonnes orthographes de l'unité dont le symbole est kWh sont « kilowatt-heure » et « kilowatt heure »[22]. Dans ces deux cas, chacun des noms d'unités prend la marque du pluriel : kilowatts-heures ou kilowatts heures. En l'absence de trait d'union ou d'espace, seul le deuxième nom d'unité prend la marque du pluriel : wattheures, voltampères. Quand une même unité entre plusieurs fois dans un produit, on peut l'énoncer en faisant suivre son nom, selon le cas, des adjectifs « carré », « cube » ou « bicarré », ou des expressions « au carré », « au cube » ou « à la puissance n » :
+
+mètre carré, symbole m2 ; pluriel : mètres carrés ;
+mètre cube, symbole m3 ; pluriel : mètres cubes ;
+mètre par seconde au carré, symbole m/s2 ;
+seconde à la puissance moins un, symbole s−1.
+Aucune adjonction au symbole d'une unité pour donner une information concernant la nature particulière de la grandeur ou le contexte de mesurage considéré n'est permise : Ueff = 500 V et non U = 500 Veff (« tension efficace exprimée en volts » et non « volts efficaces »). De même, l'appellation « mètre linéaire » ne doit pas être employée, l'adjectif « linéaire » n'apportant aucune notion supplémentaire à l'unité.
+
+Pour former les noms des unités multiples et sous-multiples, des préfixes du Système international sont simplement accolés (sans espace ni tiret) à gauche de l'unité, toujours sans mélanger les symboles (entités mathématiques) et les noms des unités et préfixes : kilomètre (ou km), milliseconde (ou ms). On ne peut pas accoler plusieurs préfixes à une unité (nanomètre mais pas millimicromètre). Ainsi, même si le décanewton (daN) est une unité correcte (qui traduit approximativement l'ancien kilogramme-force), le kilodécanewton (kdaN, qui traduirait la tonne-force) ne l'est pas. De même, un hectopascal (hPa) est un multiple correct de l'unité dérivée, le pascal, mais le kilohectopascal (khPa, qui correspond sensiblement à une pression d'une atmosphère) ne l'est pas.
+
+Note : dans le cas du kilogramme, unité de base qui pour des raisons historiques comporte dans son nom le préfixe « kilo », les multiples et sous-multiples restent formés sur le gramme.

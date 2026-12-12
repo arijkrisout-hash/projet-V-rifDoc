@@ -1,0 +1,22 @@
+{
+  "modele": "HuggingFaceTB/SmolLM2-135M",
+  "contexte": "Return :",
+  "tokens": [
+    {
+      "token": "py",
+      "logprob": -10.077364921569824,
+      "probabilite": 4.2019997519878634e-05
+    },
+    {
+      "token": ":",
+      "logprob": -1.7453134059906006,
+      "probabilite": 0.1745902627572492
+    },
+    {
+      "token": "const",
+      "logprob": -8.241877555847168,
+      "probabilite": 0.0002633892568727001
+    }
+  ],
+  "perplexite_3_tokens": 802.8639676831032
+}
