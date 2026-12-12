@@ -1,2 +1,4 @@
 pint==0.26.2
 transformers==5.27.0
+numpy==2.5.5
+torch==2.15.0
