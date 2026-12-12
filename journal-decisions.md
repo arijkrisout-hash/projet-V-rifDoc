@@ -33,6 +33,8 @@ qu'une hypothèse confirmée.
   au corpus augmentera le rappel@5 de BM25 d'au moins 10 points, parce que le guide décrit les usages avec
   des mots courants (« convert », « prefix ») là où les docstrings n'ont que le nom de la méthode.
 
+  Hypothèse reformulée le 12/12, avant toute mesure : le rappel ne peut pas mesurer le guide, car ses passages ne portent pas d'étiquette de symbole. Son apport sera mesuré sur l'exactitude des réponses générées (avec et sans guide).
+
 
 ## 2026-12-10 · Yanis et Arij· Installation d'Ollama et du modèle de génération
 - **Contexte** : les lots 3 à 5 (décodage, quantification, RAG, agent) utilisent qwen3:1.7b avec Ollama.
