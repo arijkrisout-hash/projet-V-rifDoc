@@ -229,3 +229,20 @@ qu'une hypothèse confirmée.
   bon passage au 1er rang, sans changer le nombre de questions trouvées dans le top 5.
 - **Décision** : la v2 devient la tokenisation par défaut ; la génération (lot 4) utilisera
   **rrf_symbole_jetonsv2** (rappel@5 52,9 %, MRR 0,429).
+
+  ## 2026-12-12 · Arij · Lot 4 : expérience de paramètre, constante k de RRF
+- **Pourquoi ce paramètre** : RRF est la meilleure méthode (rappel@5 52,9 %) ; k = 60 est la valeur proposée
+  par Cormack et al. (2009), jamais vérifiée sur nos données. k règle le poids des premiers rangs : petit k,
+  le 1er rang de chaque méthode domine ; grand k, la fusion récompense l'accord entre les deux classements.
+- **Expérience** : `py scripts/recherche.py --jetons v2 --rrf-k 1 10 60 200 --sortie resultats/recherche_rrfk.jsonl`
+  puis `py scripts/courbe_rrf_k.py` (tableau `resultats/tableaux/rrf_k.md`, courbe `resultats/figures/rrf_k.png`),
+  découpage par symbole, 34 questions.
+- **Résultats** (rappel@1 / rappel@5 / MRR) : k = 1 : 0,294 / 0,441 / 0,360 ; k = 10 : 0,324 / 0,441 / 0,388 ;
+  k = 60 : 0,353 / 0,529 / 0,429 ; k = 200 : 0,353 / 0,529 / 0,429. Repères : BM25 seul 0,324 en rappel@5,
+  e5 seul 0,471.
+- **Interprétation** : avec k ≤ 10, les premiers passages de BM25, souvent faux, remontent dans le top 5 et
+  chassent ceux d'e5 : la fusion fait alors moins bien qu'e5 seul (44,1 % contre 47,1 %, 3 questions perdues
+  par rapport à k = 60). À partir de k = 60, la courbe plafonne : k = 200 donne les mêmes résultats sur nos
+  34 questions, donc la fusion ne dépend plus finement de k dans cette zone.
+- **Décision** : on garde k = 60 ; configuration finale de recherche pour la génération :
+  **rrf_symbole_jetonsv2, k = 60**.
