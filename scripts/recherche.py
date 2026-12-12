@@ -69,13 +69,24 @@ def decoupage_fenetre(entrees, taille, chevauchement):
 
 
 # ---------------------------------------------------------------- recherches
+VERSION_JETONS = "v1"
+
+
 def jetons(texte):
     """Mots en minuscules ; les identifiants (to_base_units, UnitRegistry.define) sont gardés entiers
-    ET découpés en morceaux, pour qu'une question en français qui dit « base units » les retrouve."""
+    ET découpés en morceaux, pour qu'une question en français qui dit « base units » les retrouve.
+    v2 (12/12) : on ajoute aussi chaque suffixe pointé d'un identifiant (« pint.unitregistry.get_group »
+    donne aussi « unitregistry.get_group » et « get_group »), pour qu'un nom de méthode écrit seul dans
+    la question corresponde au passage."""
     t = texte.lower()
     entiers = re.findall(r"[a-z_][a-z0-9_.]*", t)
     morceaux = [p for x in entiers for p in re.split(r"[._]", x) if p]
-    return entiers + morceaux + re.findall(r"\d+", t)
+    suffixes = []
+    if VERSION_JETONS == "v2":
+        for x in entiers:
+            parties = [p for p in x.split(".") if p]
+            suffixes += [".".join(parties[i:]) for i in range(1, len(parties))]
+    return entiers + suffixes + morceaux + re.findall(r"\d+", t)
 
 
 class RechercheBM25:
@@ -124,13 +135,17 @@ def main():
     ap.add_argument("--chevauchement", type=int, default=40)
     ap.add_argument("--rrf-k", type=int, nargs="+", default=[60])
     ap.add_argument("--top", type=int, default=10)
+    ap.add_argument("--jetons", choices=["v1", "v2"], default="v1",
+                    help="tokenisation BM25 : v1 (mesure du 12/12) ou v2 (+ suffixes d'identifiants)")
     ap.add_argument("--sortie", default="resultats/recherche.jsonl")
     ap.add_argument("--ajouter", action="store_true", help="ajouter à la sortie au lieu de l'écraser")
     a = ap.parse_args()
 
+    global VERSION_JETONS
+    VERSION_JETONS = a.jetons
     questions = lire_jsonl(a.questions)
     entrees = lire_jsonl(a.corpus) + (lire_jsonl(a.guide) if a.avec_guide else [])
-    suffixe = "_guide" if a.avec_guide else ""
+    suffixe = ("_guide" if a.avec_guide else "") + ("_jetonsv2" if a.jetons == "v2" else "")
     decoupages = {
         "symbole": decoupage_symbole(entrees, a.max_mots),
         "fenetre": decoupage_fenetre(entrees, a.fenetre, a.chevauchement),
