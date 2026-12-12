@@ -293,3 +293,15 @@ qu'une hypothèse confirmée.
      Ollama n'est donc pas parfaitement déterministe à température nulle (arrondis des calculs en parallèle).
 - **Décision** : on garde **Q4_K_M** pour la génération (lot 4) et l'agent (lot 5) : même qualité, moins de
   mémoire, plus rapide.
+
+  ## 2026-12-12 · Arij · Lot 5 : résultats de l'évaluation de l'agent
+- **Résultats** (`evaluer.py taches --rejouer --k 5`, 15 tâches × 5 essais) : pass@1 llm_seul 0,080,
+  rag_un_coup 0,080, agent 0,120 ; pass@5 0,133 / 0,133 / 0,333 ; pass^5 0,067 / 0,067 / 0 ;
+  latence ≈ 5 s / 5–15 s / 90 s par essai.
+- **Verdict** : hypothèse 3 **réfutée** sur pass@1 (+4 points au lieu de +15), mais l'agent résout 5 tâches
+  différentes au moins une fois contre 2 : il trouve parfois la solution, sans régularité (pass^5 = 0).
+- **Interprétation** : qwen3:1.7b exploite mal les retours d'erreur (il renvoie souvent le même code) et
+  n'appelle presque jamais les outils de lui-même ; le RAG en un coup n'aide pas pour écrire du code.
+  T12 : 3 essais acceptés en 1 étape parce que les propres `assert` du modèle étaient faux.
+- **Décision** : l'agent n'est utile qu'avec un relecteur humain ; le coût (×18 en latence) ne se justifie
+  pas pour ce modèle. À détailler dans la recommandation (lot 7).
