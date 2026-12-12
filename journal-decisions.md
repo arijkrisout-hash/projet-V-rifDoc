@@ -290,6 +290,13 @@ qu'une hypothèse confirmée.
 - **Interprétation** : qwen3:1.7b exploite mal les retours d'erreur (il renvoie souvent le même code) et
   n'appelle presque jamais les outils de lui-même ; le RAG en un coup n'aide pas pour écrire du code.
   T12 : 3 essais acceptés en 1 étape parce que les propres `assert` du modèle étaient faux.
+
+  - **Contrôles** : 0 désaccord au rejeu ; llm_seul (T = 0,5) retrouve exactement le décodage du lot 3 à T = 0,5
+  (pass@1 0,080, pass@5 0,133).
+- **Coût des défenses** : taux bloqué 0,147 : le bac à sable a refusé un code de l'agent dans 11 essais
+  sur 75 (détail à analyser au lot 6).
+
+  
 - **Décision** : l'agent n'est utile qu'avec un relecteur humain ; le coût (×18 en latence) ne se justifie
   pas pour ce modèle. À détailler dans la recommandation (lot 7).
 =======
