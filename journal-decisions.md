@@ -100,3 +100,32 @@ qu'une hypothèse confirmée.
   - **Hypothèse sur les basses températures ($T \in \{0{,}0\,; 0{,}2\}$) — infirmée sur `pass@1`, nuancée sur `pass@5` :** Contrairement à ce qui était attendu, $T = 0{,}0$ ne maximise pas `pass@1` (`0,067` contre `0,093` à $T = 0{,}8$). Sur 14 tâches sur 15, le décodage déterministe enferme `qwen3:1.7b` dans des erreurs systématiques d'API Pint (oubli de l'unité d'entrée dans `ureg(val)`, renvoi d'un objet `Quantity` au lieu d'un `float`). Si `pass@5` n'apporte aucun gain à $T = 0{,}0$ (`+0,0` point), $T = 0{,}2$ suffit déjà à débloquer une deuxième tâche sur un tirage (`pass@5 = 0,133`, soit `+5,3` points au-dessus de `pass@1`).
   - **Hypothèse sur la température élevée ($T = 0{,}8$) — partiellement confirmée :** `pass@5` atteint bien son maximum à $T = 0{,}8$ (`0,200`, soit 3 tâches résolues sur 15), mais l'écart avec `pass@1` (`0,093`) est de **`+10,7` points** (en deçà des `+15` points annoncés), et `pass@1` **progresse** au lieu de reculer parce que la variance permet d'échapper aux biais déterministes du modèle.
   - **Enseignement pour la suite (Lots 4 et 5) :** Le plafond de `pass^5 = 0,067` montre qu'un modèle de 1,7B sans documentation ni exécution reste trop fragile pour une génération en un seul coup ; l'ajout d'extraits ciblés de documentation Pint (RAG) puis d'une boucle d'exécution/correction est indispensable.
+
+  ## 2026-12-12 · Arij · Lot 2 : résultats de la perplexité et du test vrai / inventé
+- **Expérience** : `py scripts/perplexite.py` (SmolLM2-135M, transformers 5.27.0, float32, CPU i5-1335U),
+  fenêtres de 512 tokens, 5 988 tokens prédits par catégorie ; 22 paires vrai / inventé
+  (`data/vrai_faux_paires.jsonl`). Commit : <git rev-parse --short HEAD>.
+- **Résultats** (`py evaluer.py ppl resultats/ppl.jsonl resultats/vrai_faux.jsonl`) :
+
+  | catégorie | NLL moy. (nats/token) | perplexité |
+  |---|---|---|
+  | code | 1,929 | 6,88 |
+  | français (Wikipédia, « Système international d'unités ») | 2,108 | 8,23 |
+  | docstrings pint | 2,479 | 11,93 |
+
+  Vrai nom préféré au nom inventé : **7/22 (31,8 %)** en log-probabilité totale, **6/22** en moyenne par token.
+  Écarts extrêmes (log p vrai − log p inventé) : `to_reduced_units` / `simplify` −9,86 ;
+  `wraps` / `with_units` −9,81 ; `OffsetUnitCalculusError` / `TemperatureCalculusError` −9,06 ;
+  à l'inverse `check` / `require_dimension` +8,0 ; `magnitude` / `numeric_value` +4,9.
+- **Calcul à la main (3 tokens, `resultats/ppl_exemple_3_tokens.json`)** : contexte « Return : »,
+  ln p = −10,077 (« py »), −1,745 (« : »), −8,242 (« const ») ; somme −20,065 ; moyenne −6,688 ;
+  exp(6,688) ≈ 803, identique à la valeur calculée par le script (802,86).
+- **Hypothèse confirmée ou réfutée ?** <à écrire : ce que tu avais prédit, ce qui s'est vérifié ou non>
+- **Interprétation** : <à écrire avec tes mots : pourquoi le code est le plus prévisible, pourquoi le
+  français passe devant les docstrings (piste Wikipédia vue à l'entraînement ; balises Sphinx `:py:const:`
+  restées dans les docstrings), et ce que 7/22 et 6/22 disent de la détection d'hallucinations par la seule
+  probabilité>
+- **Limites** : texte français probablement présent dans les données d'entraînement ; le contexte des paires
+  d'exceptions (`(1 * ureg.m).to("s")`) lève lui-même une DimensionalityError ; un seul petit modèle.
+- **Décision** : <à écrire : par exemple, nettoyer les balises Sphinx du corpus API ? s'appuyer sur
+  l'introspection plutôt que sur la probabilité pour détecter les noms inventés ?>
