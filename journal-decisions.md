@@ -212,3 +212,20 @@ qu'une hypothèse confirmée.
     Q05, `pint.Context` pour Q36), on le fera dans un commit séparé, en le notant ici, et on recalculera les
     deux versions du rappel pour ne pas améliorer le score en cachette.
   - Les 9 questions jamais retrouvées sont les premiers candidats de l'analyse d'erreurs (lot 7).
+
+  ## 2026-12-12 · Arij · Lot 4 : correction de la tokenisation BM25 (jetons v2)
+- **Hypothèse (décision de l'entrée précédente)** : ajouter le dernier composant des identifiants comme
+  jeton BM25 fera gagner au moins 2 questions `parametre` (Q03, Q04).
+- **Expérience** : `py scripts/recherche.py --jetons v2 --ajouter` ; les configs `_jetonsv2` sont mesurées
+  sur les mêmes 34 questions que la v1, dans le même fichier `resultats/recherche.jsonl`.
+- **Résultats (rappel@5)** : bm25_symbole 20,6 % → 32,4 % (+4 questions) ; parametre 57 % → 86 %
+  (+2 questions), comparaison 17 % → 33 %, defaut 14 % → 29 %. rrf_symbole : rappel@5 inchangé (52,9 %),
+  mais rappel@1 29,4 % → 35,3 %, MRR 0,382 → 0,429, rappel@10 58,8 % → 61,8 %. e5 seul strictement
+  identique (contrôle : seul BM25 a changé).
+- **Verdict** : hypothèse **confirmée**.
+- **Interprétation** : le nom de méthode écrit seul dans la question (`get_group`, `load_definitions`)
+  correspond désormais à un jeton entier du passage, au lieu de se diluer dans des morceaux génériques
+  (`get`, `group`, `load`) présents partout. Dans la fusion RRF, ce BM25 plus précis place plus souvent le
+  bon passage au 1er rang, sans changer le nombre de questions trouvées dans le top 5.
+- **Décision** : la v2 devient la tokenisation par défaut ; la génération (lot 4) utilisera
+  **rrf_symbole_jetonsv2** (rappel@5 52,9 %, MRR 0,429).
