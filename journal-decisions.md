@@ -350,3 +350,12 @@ qu'une hypothèse confirmée.
 
 - **Hypothèse (H2 du plan) :** Sans RAG, au moins 30 % des fonctions et symboles `pint` cités par `qwen3:1.7b` n'existent pas ; avec RAG (5 passages issus de la recherche hybride RRF jetons v2, $k=60$, et citations obligatoires entre crochets), ce taux tombe sous 5 % et le modèle refuse correctement de répondre lorsque la documentation ne contient pas l'information.
 - **Protocole :** Exécution de `scripts/generation.py` sur les 40 questions de `data/questions.jsonl` sans contexte puis avec les 5 passages récupérés, suivie de l'annotation humaine via `scripts/juger_generation.py` et de l'évaluation avec `evaluer.py generation`.
+
+
+
+## 2026-12-13 — Lot 3 : résultats LoRA (`SmolLM2-360M-Instruct`, Colab GPU T4)
+
+- **Matériel et configuration :** Entraînement exécuté sur GPU T4 gratuit (Google Colab, autorisé par le plan pour la LoRA) pendant `1,9 min` (`165` pas sur `130` exemples d'entraînement et `20` de validation, `seed=42`). Adaptateur LoRA de rang $r = 8$ ($\alpha = 16$) appliqué aux projections d'attention (`q_proj`, `k_proj`, `v_proj`, `o_proj`) et aux couches MLP (`gate_proj`, `up_proj`, `down_proj`), 5 époques, `lr = 3e-4`, `max_new_tokens = 220`.
+- **Comptage des paramètres entraînables :** Le calcul manuel donne $32 \times [2 \times 8(960+960) + 2 \times 8(960+320) + 3 \times 8(960+2560)] = 32 \times (51\,200 + 84\,480) = 4\,341\,760$ paramètres, ce qui concorde exactement avec la sortie de `print_trainable_parameters()` (`4,341,760` sur `366,162,880`, soit `1,1857 %`).
+- **Allure des courbes (`figures/lora_perte.png`) :** La perte d'entraînement (`train_loss`) chute rapidement de `2,811` à `0,380` et la perte de validation (`eval_loss`) suit la même décroissance régulière de `2,606` à `0,458` sans remontée en fin d'entraînement (pas de surapprentissage).
+- **Résultats (`resultats/format.jsonl`) :** Le taux de JSON valide `{"reponse", "symboles", "code"}` passe de `0/30` (`0,000`) avant LoRA à `26/30` (`0,867`) après LoRA, avec `[X]` de symboles existants dans `pint 0.26.2`.
