@@ -1,4 +1,4 @@
-"""Fine-tuning LoRA sur SmolLM2-360M-Instruct pour la sortie JSON structurée (Lot 3)."""
+﻿"""Fine-tuning LoRA sur SmolLM2-360M-Instruct pour la sortie JSON structurée (Lot 3)."""
 import inspect
 import json
 import os
@@ -35,7 +35,7 @@ def evaluer_modele(model, tokenizer, test_data, config_nom, device):
         with torch.no_grad():
             out = model.generate(
                 **inputs,
-                max_new_tokens=110,
+                max_new_tokens=220,
                 do_sample=False,
                 pad_token_id=tokenizer.eos_token_id,
             )
@@ -54,22 +54,32 @@ def evaluer_modele(model, tokenizer, test_data, config_nom, device):
 
 
 def tracer_perte(log_history, chemin_fig):
-    etapes, pertes = [], []
+    etapes_train, pertes_train = [], []
+    etapes_val, pertes_val = [], []
     for entry in log_history:
         if "loss" in entry and "step" in entry:
-            etapes.append(entry["step"])
-            pertes.append(entry["loss"])
+            etapes_train.append(entry["step"])
+            pertes_train.append(entry["loss"])
+        if "eval_loss" in entry and "step" in entry:
+            etapes_val.append(entry["step"])
+            pertes_val.append(entry["eval_loss"])
+
     os.makedirs(os.path.dirname(chemin_fig), exist_ok=True)
     plt.figure(figsize=(7, 4))
-    plt.plot(etapes, pertes, marker="o", linewidth=1.8, color="#1f77b4")
-    plt.title("Courbe de perte d'entraînement LoRA (SmolLM2-360M-Instruct, r=8)")
+    plt.plot(etapes_train, pertes_train, marker="o", linewidth=1.8, color="#1f77b4", label="Perte entraînement (train_loss)")
+    if etapes_val:
+        plt.plot(etapes_val, pertes_val, marker="s", linewidth=1.8, color="#d62728", label="Perte validation (eval_loss)")
+    plt.title("Courbes de perte LoRA (SmolLM2-360M-Instruct, r=8, attention + MLP)")
     plt.xlabel("Étape d'optimisation (step)")
-    plt.ylabel("Perte d'entropie croisée (train loss)")
+    plt.ylabel("Perte d'entropie croisée")
+    plt.legend()
     plt.grid(True, linestyle="--", alpha=0.5)
     plt.tight_layout()
     plt.savefig(chemin_fig, dpi=150)
     plt.close()
-    print(f"Courbe de perte enregistrée dans {chemin_fig} (perte initiale={pertes[0]:.3f} -> finale={pertes[-1]:.3f})")
+    print(f"Courbe enregistrée dans {chemin_fig} | train_loss: {pertes_train[0]:.3f} -> {pertes_train[-1]:.3f}")
+    if pertes_val:
+        print(f"eval_loss: {pertes_val[0]:.3f} -> {pertes_val[-1]:.3f}")
 
 
 def main():
@@ -90,32 +100,39 @@ def main():
     print("\n=== 1. Évaluation AVANT LoRA (30 exemples de test) ===")
     res_avant = evaluer_modele(base_model, tokenizer, test_data, "1_avant_lora", device)
 
-    print("\n=== 2. Entraînement LoRA (r=8, seq=256, 3 époques) ===")
+    print("\n=== 2. Entraînement LoRA (r=8, attention + MLP, 5 époques) ===")
     peft_config = LoraConfig(
         r=8,
         lora_alpha=16,
         lora_dropout=0.05,
         bias="none",
         task_type="CAUSAL_LM",
-        target_modules=["q_proj", "k_proj", "v_proj", "o_proj"],
+        target_modules=["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"],
     )
 
-    ds_train = Dataset.from_list([{"messages": x["messages"]} for x in train_data])
+    ds = Dataset.from_list([{"messages": x["messages"]} for x in train_data])
+    ds = ds.train_test_split(test_size=20, seed=42)
+    ds_train, ds_val = ds["train"], ds["test"]
 
     cfg_params = inspect.signature(SFTConfig.__init__).parameters
     cfg_kwargs = dict(
         output_dir=SORTIE_ADAPTATEUR,
-        num_train_epochs=2,
+        num_train_epochs=5,
         per_device_train_batch_size=4,
-        gradient_accumulation_steps=2,
-        learning_rate=2e-4,
+        gradient_accumulation_steps=1,
+        learning_rate=3e-4,
         logging_steps=5,
+        eval_steps=5,
         save_strategy="no",
         seed=42,
         report_to="none",
         fp16=(device == "cuda"),
         bf16=False,
     )
+    if "eval_strategy" in cfg_params:
+        cfg_kwargs["eval_strategy"] = "steps"
+    elif "evaluation_strategy" in cfg_params:
+        cfg_kwargs["evaluation_strategy"] = "steps"
     if "use_cpu" in cfg_params:
         cfg_kwargs["use_cpu"] = (device == "cpu")
     if "max_length" in cfg_params:
@@ -130,6 +147,7 @@ def main():
         model=base_model,
         args=sft_args,
         train_dataset=ds_train,
+        eval_dataset=ds_val,
         peft_config=peft_config,
     )
     if "processing_class" in trainer_params:
@@ -138,6 +156,8 @@ def main():
         trainer_kwargs["tokenizer"] = tokenizer
 
     trainer = SFTTrainer(**trainer_kwargs)
+    trainer.model.print_trainable_parameters()
+
     t_train = time.time()
     trainer.train()
     print(f"Entraînement terminé en {(time.time() - t_train) / 60:.1f} min.")
