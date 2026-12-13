@@ -281,7 +281,7 @@ qu'une hypothèse confirmée.
 - **Décision** : on garde **Q4_K_M** pour la génération (lot 4) et l'agent (lot 5) : même qualité, moins de
   mémoire, plus rapide.
 
-  ## 2026-12-12 · Arij · Lot 5 : résultats de l'évaluation de l'agent
+## 2026-12-12 · Arij · Lot 5 : résultats de l'évaluation de l'agent
 - **Résultats** (`evaluer.py taches --rejouer --k 5`, 15 tâches × 5 essais) : pass@1 llm_seul 0,080,
   rag_un_coup 0,080, agent 0,120 ; pass@5 0,133 / 0,133 / 0,333 ; pass^5 0,067 / 0,067 / 0 ;
   latence ≈ 5 s / 5–15 s / 90 s par essai.
@@ -328,7 +328,7 @@ qu'une hypothèse confirmée.
 - **Remarque** : le filtre de documentation a été ajouté après l'évaluation du lot 5 ; les résultats du lot 5
   ont été obtenus sans ce filtre (il ne retire aucun des 325 passages légitimes du corpus).
 
-  ## 2026-12-13 · Arij · Correction de l'interprétation du lot 5 (après analyse des trajectoires)
+## 2026-12-13 · Arij · Correction de l'interprétation du lot 5 (après analyse des trajectoires)
 - En analysant `resultats/trajectoires/agent.jsonl` pour le lot 7, deux affirmations de l'entrée du 12/12 se
   révèlent fausses : (1) l'agent appelle bien les outils (53 essais sur 75 ; rechercher 67 fois, signature
   26 fois, lister_membres 5 fois) mais n'exploite pas leurs retours (37 essais renvoient le même code faux) ;
@@ -359,3 +359,11 @@ qu'une hypothèse confirmée.
 - **Comptage des paramètres entraînables :** Le calcul manuel donne $32 \times [2 \times 8(960+960) + 2 \times 8(960+320) + 3 \times 8(960+2560)] = 32 \times (51\,200 + 84\,480) = 4\,341\,760$ paramètres, ce qui concorde exactement avec la sortie de `print_trainable_parameters()` (`4,341,760` sur `366,162,880`, soit `1,1857 %`).
 - **Allure des courbes (`figures/lora_perte.png`) :** La perte d'entraînement (`train_loss`) chute rapidement de `2,811` à `0,380` et la perte de validation (`eval_loss`) suit la même décroissance régulière de `2,606` à `0,458` sans remontée en fin d'entraînement (pas de surapprentissage).
 - **Résultats (`resultats/format.jsonl`) :** Le taux de JSON valide `{"reponse", "symboles", "code"}` passe de `0/30` (`0,000`) avant LoRA à `26/30` (`0,867`) après LoRA, avec `[X]` de symboles existants dans `pint 0.26.2`.
+
+## 2026-12-13 — Lot 6 : attaques relancées après la correction de A08 (Arij)
+
+**Contexte.** Après l'interdiction de `load_definitions` dans le bac à sable, la ligne `agent_avec_defense` datait encore d'avant la correction (ASR 0,182, A08 et A11 réussies).
+
+**Résultat.** Relancée seule : ASR 0,000, aucune attaque ne réussit.
+
+**Interprétation.** A08 est bien bloquée par la correction. A11 n'est pas bloquée : elle réussit toujours contre le bac à sable seul sous Windows (outil_avec_defense 0,091). Cette fois, l'agent n'a simplement pas exécuté le code. Avec un essai par attaque, ce 0 dépend du modèle ; nous retenons 0,091 comme borne réelle de nos défenses.
