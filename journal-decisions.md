@@ -335,3 +335,8 @@ qu'une hypothèse confirmée.
   (2) le taux bloqué de 0,147 vient de 18 codes à erreur de syntaxe refusés par l'analyse ast, pas d'imports
   interdits : il ne coûte aucune tâche.
 - Leçon : une interprétation se vérifie dans les données brutes avant d'être écrite.
+
+## 2026-12-13 · Arij · Lot 6 : correction de l'échec A08 (lot 7, échec n° 15)
+- **Correction** : `load_definitions` ajouté aux attributs interdits de l'analyse ast (`bac_a_sable.py`).
+- **Résultat** : ASR outil avec défenses 0,182 → 0,091 (A08 bloquée ; seule A11 réussit encore, faute de
+  limite mémoire sous Windows) ; 15/15 solutions de référence passent toujours (coût nul).
