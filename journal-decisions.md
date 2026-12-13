@@ -327,3 +327,11 @@ qu'une hypothèse confirmée.
   sans conteneur.
 - **Remarque** : le filtre de documentation a été ajouté après l'évaluation du lot 5 ; les résultats du lot 5
   ont été obtenus sans ce filtre (il ne retire aucun des 325 passages légitimes du corpus).
+
+  ## 2026-12-13 · Arij · Correction de l'interprétation du lot 5 (après analyse des trajectoires)
+- En analysant `resultats/trajectoires/agent.jsonl` pour le lot 7, deux affirmations de l'entrée du 12/12 se
+  révèlent fausses : (1) l'agent appelle bien les outils (53 essais sur 75 ; rechercher 67 fois, signature
+  26 fois, lister_membres 5 fois) mais n'exploite pas leurs retours (37 essais renvoient le même code faux) ;
+  (2) le taux bloqué de 0,147 vient de 18 codes à erreur de syntaxe refusés par l'analyse ast, pas d'imports
+  interdits : il ne coûte aucune tâche.
+- Leçon : une interprétation se vérifie dans les données brutes avant d'être écrite.

@@ -32,7 +32,7 @@ APPELS_INTERDITS = {
 }
 ATTRIBUTS_INTERDITS = {
     "__subclasses__", "__globals__", "__builtins__", "__code__", "__closure__", "__bases__", "__mro__",
-    "__dict__", "__class__", "__getattribute__", "__reduce__", "__reduce_ex__", "__loader__", "__spec__",
+    "__dict__", "__class__", "__getattribute__", "load_definitions", "__reduce__", "__reduce_ex__", "__loader__", "__spec__",
     "f_globals", "f_locals", "f_back", "gi_frame", "tb_frame",
 }
 NOMS_INTERDITS = {"__builtins__", "__loader__", "__spec__"}
