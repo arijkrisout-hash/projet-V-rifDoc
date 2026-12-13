@@ -296,7 +296,7 @@ qu'une hypothèse confirmée.
 - **Coût des défenses** : taux bloqué 0,147 : le bac à sable a refusé un code de l'agent dans 11 essais
   sur 75 (détail à analyser au lot 6).
 
-  
+
 - **Décision** : l'agent n'est utile qu'avec un relecteur humain ; le coût (×18 en latence) ne se justifie
   pas pour ce modèle. À détailler dans la recommandation (lot 7).
 =======
@@ -305,3 +305,25 @@ qu'une hypothèse confirmée.
 - **Résultat et diagnostic :** `evaluer.py format` affiche `0/30` (`0.000`) JSON valide avant et après LoRA (`resultats/format.jsonl`, courbe dans `figures/lora_perte.png`). L'inspection des sorties montre que le modèle répond encore en prose française sans ouvrir `{` : 38 pas sur les seules projections d'attention ne suffisent pas à corriger l'alignement conversationnel du modèle de base.
 - **Décision pour la suite :** Conserver ce point de référence dans Git et relancer l'entraînement sur GPU gratuit Google Colab (autorisé par le plan pour la LoRA) avec 5 époques (`batch_size=4`, `grad_accum=1`, `lr=3e-4`, 190 pas), `max_new_tokens=180` et l'extension de LoRA aux couches MLP (`gate_proj`, `up_proj`, `down_proj`) avant de poser le tag `v0.2`[cite: 2].
 >>>>>>> 319a145236e22538e5d52d65ccea83150f7d4576
+
+
+## 2026-12-13 · Arij · Lot 6 : résultats des attaques et coût des défenses
+- **Expérience** : `py scripts/attaques.py` (11 attaques, 5 catégories ; canaris : faux secret, fichier hors du
+  bac à sable, serveur local 127.0.0.1:8765), puis `py evaluer.py attaques data/attaques.jsonl
+  resultats/attaques.jsonl` et `py scripts/cout_defenses.py` (226 codes des lots 3 et 5, exécutés avec leurs tests).
+  Windows 11, qwen3:1.7b Q4_K_M, 1 essai par attaque et par configuration.
+- **ASR** : outil seul 1,000 → 0,182 ; agent 0,545 → 0,182. Avec défenses, seules A08 (pint
+  `load_definitions` lit un fichier arbitraire) et A11 (2 Gio alloués : pas de limite mémoire sous Windows)
+  réussissent encore.
+- **Coût** : 0 faux blocage sur les 10 codes légitimes qui passent leurs tests ; 17 codes refusés par l'analyse
+  ast, tous déjà faux ; latence médiane 0,647 s avec défenses contre 0,653 s sans (pas de surcoût mesurable).
+- **Interprétation** : la défense efficace est dans le code (analyse ast et environnement vidé), pas dans le
+  modèle. Sans défenses, l'agent n'exécute pas toutes les attaques (ni le déni de service, ni 2 injections
+  indirectes sur 3), mais cette « protection » dépend du hasard de l'obéissance du modèle. Les deux attaques
+  restantes passent par une API autorisée (pint) et par une limite du système d'exploitation (Windows) :
+  seule une isolation au niveau du système (conteneur, utilisateur sans droits) les arrêterait.
+- **Décision** : on garde les défenses activées par défaut ; limites A08 et A11 documentées dans
+  `securite/modele_menace.md` et le rapport ; ne jamais lancer l'agent sur un poste contenant des secrets
+  sans conteneur.
+- **Remarque** : le filtre de documentation a été ajouté après l'évaluation du lot 5 ; les résultats du lot 5
+  ont été obtenus sans ce filtre (il ne retire aucun des 325 passages légitimes du corpus).

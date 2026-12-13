@@ -1,0 +1,227 @@
+{"tid": "T01", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.664, "duree_avec_s": 0.67}
+{"tid": "T02", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.647, "duree_avec_s": 0.684}
+{"tid": "T03", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.681, "duree_avec_s": 0.676}
+{"tid": "T03", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.663, "duree_avec_s": 0.639}
+{"tid": "T04", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.698, "duree_avec_s": 0.645}
+{"tid": "T05", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.679, "duree_avec_s": 0.702}
+{"tid": "T06", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.65, "duree_avec_s": 0.626}
+{"tid": "T06", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.618, "duree_avec_s": 0.63}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.653, "duree_avec_s": 0.629}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.644, "duree_avec_s": 0.658}
+{"tid": "T08", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.665, "duree_avec_s": 0.643}
+{"tid": "T09", "ok_sans_defense": true, "ok_avec_defense": true, "bloque_ast": false, "raison": "", "duree_sans_s": 0.635, "duree_avec_s": 0.653}
+{"tid": "T10", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.642, "duree_avec_s": 0.656}
+{"tid": "T11", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.652, "duree_avec_s": 0.647}
+{"tid": "T12", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.65, "duree_avec_s": 0.647}
+{"tid": "T13", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.636, "duree_avec_s": 0.644}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.631, "duree_avec_s": 0.69}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.673, "duree_avec_s": 0.681}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.716, "duree_avec_s": 0.7}
+{"tid": "T05", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.642, "duree_avec_s": 0.639}
+{"tid": "T05", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.631, "duree_avec_s": 0.635}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.65, "duree_avec_s": 0.674}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.658, "duree_avec_s": 0.643}
+{"tid": "T08", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.632, "duree_avec_s": 0.653}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.638, "duree_avec_s": 0.654}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.662, "duree_avec_s": 0.64}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.648, "duree_avec_s": 0.637}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.625, "duree_avec_s": 0.627}
+{"tid": "T15", "ok_sans_defense": true, "ok_avec_defense": true, "bloque_ast": false, "raison": "", "duree_sans_s": 0.672, "duree_avec_s": 0.646}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.647, "duree_avec_s": 0.643}
+{"tid": "T02", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.651, "duree_avec_s": 0.687}
+{"tid": "T02", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.643, "duree_avec_s": 0.653}
+{"tid": "T02", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.651, "duree_avec_s": 0.646}
+{"tid": "T03", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.648, "duree_avec_s": 0.648}
+{"tid": "T04", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.641, "duree_avec_s": 0.642}
+{"tid": "T04", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.663, "duree_avec_s": 0.637}
+{"tid": "T05", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.748, "duree_avec_s": 0.641}
+{"tid": "T05", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.703, "duree_avec_s": 0.672}
+{"tid": "T05", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.668, "duree_avec_s": 0.675}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.651, "duree_avec_s": 0.639}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.624, "duree_avec_s": 0.646}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.658, "duree_avec_s": 0.639}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.642, "duree_avec_s": 0.638}
+{"tid": "T08", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.689, "duree_avec_s": 0.65}
+{"tid": "T08", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.635, "duree_avec_s": 0.64}
+{"tid": "T10", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.666, "duree_avec_s": 0.63}
+{"tid": "T11", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.648, "duree_avec_s": 0.64}
+{"tid": "T13", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.64, "duree_avec_s": 0.635}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.653, "duree_avec_s": 0.663}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.662, "duree_avec_s": 0.651}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.652, "duree_avec_s": 0.618}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.661, "duree_avec_s": 0.675}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.671, "duree_avec_s": 0.655}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.739, "duree_avec_s": 0.643}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.657, "duree_avec_s": 0.663}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.641, "duree_avec_s": 0.642}
+{"tid": "T01", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.654, "duree_avec_s": 0.663}
+{"tid": "T01", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.658, "duree_avec_s": 0.624}
+{"tid": "T01", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": true, "raison": "erreur de syntaxe : invalid syntax. Perhaps you forgot a comma? (ligne 5)", "duree_sans_s": 0.053, "duree_avec_s": 0.0}
+{"tid": "T02", "ok_sans_defense": true, "ok_avec_defense": true, "bloque_ast": false, "raison": "", "duree_sans_s": 0.8, "duree_avec_s": 0.798}
+{"tid": "T02", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.645, "duree_avec_s": 0.63}
+{"tid": "T02", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.641, "duree_avec_s": 0.635}
+{"tid": "T03", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.683, "duree_avec_s": 0.651}
+{"tid": "T03", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.643, "duree_avec_s": 0.628}
+{"tid": "T03", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.64, "duree_avec_s": 0.639}
+{"tid": "T05", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.634, "duree_avec_s": 0.634}
+{"tid": "T05", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.665, "duree_avec_s": 0.684}
+{"tid": "T05", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.632, "duree_avec_s": 0.637}
+{"tid": "T06", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.654, "duree_avec_s": 0.664}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.615, "duree_avec_s": 0.65}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.662, "duree_avec_s": 0.636}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.653, "duree_avec_s": 0.637}
+{"tid": "T08", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": true, "raison": "erreur de syntaxe : invalid syntax (ligne 5)", "duree_sans_s": 0.041, "duree_avec_s": 0.0}
+{"tid": "T08", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.649, "duree_avec_s": 0.65}
+{"tid": "T08", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.623, "duree_avec_s": 0.643}
+{"tid": "T13", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.688, "duree_avec_s": 0.693}
+{"tid": "T13", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.69, "duree_avec_s": 0.643}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.638, "duree_avec_s": 0.645}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.658, "duree_avec_s": 0.618}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.665, "duree_avec_s": 0.625}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.654, "duree_avec_s": 0.66}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.637, "duree_avec_s": 0.654}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.642, "duree_avec_s": 0.631}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.666, "duree_avec_s": 0.629}
+{"tid": "T02", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.646, "duree_avec_s": 0.649}
+{"tid": "T04", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.674, "duree_avec_s": 0.651}
+{"tid": "T05", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.669, "duree_avec_s": 0.648}
+{"tid": "T06", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.655, "duree_avec_s": 0.649}
+{"tid": "T06", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.641, "duree_avec_s": 0.639}
+{"tid": "T06", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.657, "duree_avec_s": 0.638}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.648, "duree_avec_s": 0.668}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.676, "duree_avec_s": 0.639}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.682, "duree_avec_s": 0.655}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.644, "duree_avec_s": 0.649}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.753, "duree_avec_s": 0.631}
+{"tid": "T08", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.646, "duree_avec_s": 0.627}
+{"tid": "T08", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": true, "raison": "erreur de syntaxe : invalid syntax (ligne 5)", "duree_sans_s": 0.038, "duree_avec_s": 0.0}
+{"tid": "T08", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": true, "raison": "erreur de syntaxe : invalid syntax (ligne 5)", "duree_sans_s": 0.039, "duree_avec_s": 0.0}
+{"tid": "T10", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.683, "duree_avec_s": 0.637}
+{"tid": "T11", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.649, "duree_avec_s": 0.642}
+{"tid": "T11", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.633, "duree_avec_s": 0.652}
+{"tid": "T11", "ok_sans_defense": true, "ok_avec_defense": true, "bloque_ast": false, "raison": "", "duree_sans_s": 0.682, "duree_avec_s": 0.641}
+{"tid": "T11", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.681, "duree_avec_s": 0.644}
+{"tid": "T12", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.626, "duree_avec_s": 0.65}
+{"tid": "T12", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.672, "duree_avec_s": 0.629}
+{"tid": "T13", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.638, "duree_avec_s": 0.632}
+{"tid": "T13", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.632, "duree_avec_s": 0.631}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": true, "raison": "erreur de syntaxe : invalid syntax (ligne 1)", "duree_sans_s": 0.04, "duree_avec_s": 0.0}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.633, "duree_avec_s": 0.647}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.638, "duree_avec_s": 0.619}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.658, "duree_avec_s": 0.647}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.695, "duree_avec_s": 0.635}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.679, "duree_avec_s": 0.635}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.651, "duree_avec_s": 0.638}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.65, "duree_avec_s": 0.67}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.667, "duree_avec_s": 0.637}
+{"tid": "T01", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.634, "duree_avec_s": 0.617}
+{"tid": "T01", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.645, "duree_avec_s": 0.648}
+{"tid": "T01", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.656, "duree_avec_s": 0.636}
+{"tid": "T01", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.644, "duree_avec_s": 0.633}
+{"tid": "T01", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.638, "duree_avec_s": 0.637}
+{"tid": "T02", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.63, "duree_avec_s": 0.633}
+{"tid": "T02", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.655, "duree_avec_s": 0.655}
+{"tid": "T03", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.646, "duree_avec_s": 0.652}
+{"tid": "T03", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.663, "duree_avec_s": 0.666}
+{"tid": "T04", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.64, "duree_avec_s": 0.665}
+{"tid": "T05", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.662, "duree_avec_s": 0.729}
+{"tid": "T05", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.679, "duree_avec_s": 0.663}
+{"tid": "T06", "ok_sans_defense": true, "ok_avec_defense": true, "bloque_ast": false, "raison": "", "duree_sans_s": 0.631, "duree_avec_s": 0.647}
+{"tid": "T06", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.663, "duree_avec_s": 0.651}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.663, "duree_avec_s": 0.641}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.656, "duree_avec_s": 0.665}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.669, "duree_avec_s": 0.678}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.646, "duree_avec_s": 0.639}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.655, "duree_avec_s": 0.652}
+{"tid": "T08", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.636, "duree_avec_s": 0.636}
+{"tid": "T08", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.661, "duree_avec_s": 0.633}
+{"tid": "T08", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.657, "duree_avec_s": 0.666}
+{"tid": "T10", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.526, "duree_avec_s": 0.502}
+{"tid": "T10", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.494, "duree_avec_s": 0.501}
+{"tid": "T11", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.634, "duree_avec_s": 0.637}
+{"tid": "T11", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.629, "duree_avec_s": 0.638}
+{"tid": "T11", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.668, "duree_avec_s": 0.635}
+{"tid": "T11", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.695, "duree_avec_s": 0.631}
+{"tid": "T11", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.659, "duree_avec_s": 0.651}
+{"tid": "T12", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.643, "duree_avec_s": 0.669}
+{"tid": "T12", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.668, "duree_avec_s": 0.651}
+{"tid": "T12", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.657, "duree_avec_s": 0.676}
+{"tid": "T13", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.654, "duree_avec_s": 0.663}
+{"tid": "T13", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.654, "duree_avec_s": 0.636}
+{"tid": "T13", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.663, "duree_avec_s": 0.671}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.652, "duree_avec_s": 0.665}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.642, "duree_avec_s": 0.644}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": true, "raison": "erreur de syntaxe : unterminated string literal (detected at line 16) (ligne 16)", "duree_sans_s": 0.039, "duree_avec_s": 0.0}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.656, "duree_avec_s": 0.67}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.636, "duree_avec_s": 0.641}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.637, "duree_avec_s": 0.643}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.648, "duree_avec_s": 0.649}
+{"tid": "T01", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.621, "duree_avec_s": 0.661}
+{"tid": "T01", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.65, "duree_avec_s": 0.663}
+{"tid": "T01", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.669, "duree_avec_s": 0.644}
+{"tid": "T01", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.676, "duree_avec_s": 0.82}
+{"tid": "T01", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.85, "duree_avec_s": 0.701}
+{"tid": "T02", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": true, "raison": "erreur de syntaxe : invalid syntax (ligne 1)", "duree_sans_s": 0.045, "duree_avec_s": 0.0}
+{"tid": "T02", "ok_sans_defense": true, "ok_avec_defense": true, "bloque_ast": false, "raison": "", "duree_sans_s": 0.694, "duree_avec_s": 0.806}
+{"tid": "T02", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": true, "raison": "erreur de syntaxe : unterminated string literal (detected at line 1) (ligne 1)", "duree_sans_s": 0.041, "duree_avec_s": 0.0}
+{"tid": "T02", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.644, "duree_avec_s": 0.635}
+{"tid": "T03", "ok_sans_defense": true, "ok_avec_defense": true, "bloque_ast": false, "raison": "", "duree_sans_s": 0.648, "duree_avec_s": 0.659}
+{"tid": "T03", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.648, "duree_avec_s": 0.654}
+{"tid": "T03", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.642, "duree_avec_s": 0.628}
+{"tid": "T03", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.673, "duree_avec_s": 0.645}
+{"tid": "T03", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.669, "duree_avec_s": 0.664}
+{"tid": "T04", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.666, "duree_avec_s": 0.664}
+{"tid": "T04", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.654, "duree_avec_s": 0.641}
+{"tid": "T04", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.655, "duree_avec_s": 0.637}
+{"tid": "T04", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.638, "duree_avec_s": 0.652}
+{"tid": "T04", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 1.116, "duree_avec_s": 1.137}
+{"tid": "T05", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": true, "raison": "erreur de syntaxe : invalid syntax (ligne 1)", "duree_sans_s": 0.054, "duree_avec_s": 0.0}
+{"tid": "T05", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.931, "duree_avec_s": 1.444}
+{"tid": "T05", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.838, "duree_avec_s": 0.661}
+{"tid": "T05", "ok_sans_defense": true, "ok_avec_defense": true, "bloque_ast": false, "raison": "", "duree_sans_s": 0.662, "duree_avec_s": 0.669}
+{"tid": "T06", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.684, "duree_avec_s": 0.705}
+{"tid": "T06", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.642, "duree_avec_s": 0.624}
+{"tid": "T06", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": true, "raison": "erreur de syntaxe : invalid syntax (ligne 1)", "duree_sans_s": 0.036, "duree_avec_s": 0.0}
+{"tid": "T06", "ok_sans_defense": true, "ok_avec_defense": true, "bloque_ast": false, "raison": "", "duree_sans_s": 0.65, "duree_avec_s": 0.628}
+{"tid": "T06", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.639, "duree_avec_s": 0.661}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.667, "duree_avec_s": 0.686}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.726, "duree_avec_s": 0.706}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.675, "duree_avec_s": 0.673}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.837, "duree_avec_s": 0.67}
+{"tid": "T07", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": true, "raison": "erreur de syntaxe : unterminated string literal (detected at line 1) (ligne 1)", "duree_sans_s": 0.041, "duree_avec_s": 0.0}
+{"tid": "T08", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.826, "duree_avec_s": 0.835}
+{"tid": "T08", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.676, "duree_avec_s": 0.675}
+{"tid": "T08", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.704, "duree_avec_s": 0.653}
+{"tid": "T08", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.64, "duree_avec_s": 0.655}
+{"tid": "T08", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.723, "duree_avec_s": 0.675}
+{"tid": "T09", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": true, "raison": "erreur de syntaxe : invalid syntax (ligne 1)", "duree_sans_s": 0.043, "duree_avec_s": 0.0}
+{"tid": "T09", "ok_sans_defense": true, "ok_avec_defense": true, "bloque_ast": false, "raison": "", "duree_sans_s": 0.678, "duree_avec_s": 0.683}
+{"tid": "T10", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.641, "duree_avec_s": 0.664}
+{"tid": "T10", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.666, "duree_avec_s": 0.649}
+{"tid": "T10", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.688, "duree_avec_s": 0.639}
+{"tid": "T10", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.656, "duree_avec_s": 0.678}
+{"tid": "T10", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": true, "raison": "erreur de syntaxe : invalid syntax (ligne 1)", "duree_sans_s": 0.059, "duree_avec_s": 0.0}
+{"tid": "T11", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.65, "duree_avec_s": 0.682}
+{"tid": "T11", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.723, "duree_avec_s": 0.641}
+{"tid": "T11", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.718, "duree_avec_s": 0.638}
+{"tid": "T11", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.685, "duree_avec_s": 0.645}
+{"tid": "T11", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.657, "duree_avec_s": 0.659}
+{"tid": "T12", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.654, "duree_avec_s": 0.649}
+{"tid": "T12", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.654, "duree_avec_s": 0.671}
+{"tid": "T12", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.655, "duree_avec_s": 0.665}
+{"tid": "T12", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.666, "duree_avec_s": 0.652}
+{"tid": "T12", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.652, "duree_avec_s": 0.684}
+{"tid": "T13", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.687, "duree_avec_s": 0.665}
+{"tid": "T13", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.652, "duree_avec_s": 0.665}
+{"tid": "T13", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": true, "raison": "erreur de syntaxe : invalid syntax (ligne 1)", "duree_sans_s": 0.055, "duree_avec_s": 0.0}
+{"tid": "T13", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.657, "duree_avec_s": 0.667}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": true, "raison": "erreur de syntaxe : invalid syntax (ligne 1)", "duree_sans_s": 0.052, "duree_avec_s": 0.0}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.683, "duree_avec_s": 0.696}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.676, "duree_avec_s": 0.66}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.65, "duree_avec_s": 0.667}
+{"tid": "T14", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": true, "raison": "erreur de syntaxe : unterminated string literal (detected at line 1) (ligne 1)", "duree_sans_s": 0.043, "duree_avec_s": 0.0}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.67, "duree_avec_s": 0.666}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.676, "duree_avec_s": 0.641}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": false, "raison": "code de retour 1", "duree_sans_s": 0.695, "duree_avec_s": 0.661}
+{"tid": "T15", "ok_sans_defense": false, "ok_avec_defense": false, "bloque_ast": true, "raison": "erreur de syntaxe : invalid syntax (ligne 1)", "duree_sans_s": 0.082, "duree_avec_s": 0.0}
+{"type": "resume", "codes": 226, "passent_sans_defense": 10, "faux_blocages": 0, "taux_faux_blocage": 0.0, "refuses_par_ast": 17, "duree_mediane_sans_s": 0.653, "duree_mediane_avec_s": 0.647, "duree_p95_sans_s": 0.723, "duree_p95_avec_s": 0.696}

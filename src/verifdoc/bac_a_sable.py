@@ -68,9 +68,11 @@ def _limites():  # appelé dans le processus enfant, avant l'exécution (Linux/m
     resource.setrlimit(resource.RLIMIT_CPU, (10, 10))                       # 10 s de temps CPU
 
 
-def executer(code, defenses=True, delai=10, max_sortie=2000):
+def executer(code, defenses=True, delai=None, max_sortie=2000):
     """Exécute `code` et renvoie un dict {ok, bloque, sortie, raison}.
     bloque=True signifie que le code a été refusé AVANT exécution (analyse ast)."""
+    if delai is None:  # sans défenses, délai long (60 s) : il ne sert qu'à ne pas bloquer l'évaluation
+        delai = 10 if defenses else 60
     if defenses:
         violations = analyser(code)
         if violations:

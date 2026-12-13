@@ -89,9 +89,9 @@ def llm_seul(enonce, modele, temperature, seed):
             "bloque": False, "trajectoire": [{"role": "assistant", "content": m.get("content", "")}]}
 
 
-def rag_un_coup(enonce, modele, temperature, seed):
+def rag_un_coup(enonce, modele, temperature, seed, defenses=True):
     t0 = time.perf_counter()
-    sources = outils.rechercher(enonce)
+    sources = outils.rechercher(enonce, defenses=defenses)
     message = f"Extraits de la documentation de pint :\n{sources}\n\nTâche : {enonce}"
     m = _chat(modele, [{"role": "system", "content": PROMPT_RAG}, {"role": "user", "content": message}],
               temperature, seed, num_predict=200, num_ctx=4096)
