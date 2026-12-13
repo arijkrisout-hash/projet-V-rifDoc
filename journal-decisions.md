@@ -259,8 +259,22 @@ qu'une hypothèse confirmée.
   **rrf_symbole_jetonsv2, k = 60**.
 
 
+## 2026-12-12 · Arij · Lot 3 : résultats de la quantification Q4_K_M contre Q8_0
+- **Expérience** : `py scripts/quantification.py` (qwen3:1.7b = Q4_K_M, qwen3:1.7b-q8_0 = Q8_0 ; mêmes prompt
+  et options que `decodage_taches.py` : T = 0, num_predict 160, num_ctx 1024, 6 threads ; 15 tâches × 5 essais ;
+  i5-1335U, 16 Go, sans GPU). Résultats : `resultats/quantif.jsonl`, `resultats/taches_quantif.jsonl` ;
+  pass@1 recalculé par `py evaluer.py taches data/taches.jsonl resultats/taches_quantif.jsonl --rejouer --k 5`
+  (0 désaccord).
+- **Résultats** :
 
-## 2026-12-12 — Lot 3 : premier essai LoRA sur CPU (`SmolLM2-360M-Instruct`)
+  | | Q4_K_M | Q8_0 |
+  |---|---|---|
+  | mémoire mesurée (Ollama /api/ps) | 1,43 Gio | 2,23 Gio |
+  | mémoire théorique des poids | 1,15 Gio | 2,01 Gio |
+  | débit de génération (médiane) | 20,1 tokens/s | 14,6 tokens/s |
+  | lecture du prompt (médiane) | 1 987 tokens/s | 1 468 tokens/s |
+  | latence médiane / p95 | 5,0 s / 8,1 s | 6,6 s / 12,4 s |
+  | pass@1 / pass@5 | 0,067 / 0,067 | 0,080 / 0,133 |
 
 
 - **Calcul à la main** : 2 031 739 904 paramètres × 4,85 bits / 8 = 1,23 × 10⁹ octets = 1,15 Gio (Q4_K_M) ;
@@ -300,6 +314,7 @@ qu'une hypothèse confirmée.
 - **Décision** : l'agent n'est utile qu'avec un relecteur humain ; le coût (×18 en latence) ne se justifie
   pas pour ce modèle. À détailler dans la recommandation (lot 7).
 
+## 2026-12-12 — Lot 3 : premier essai LoRA sur CPU (`SmolLM2-360M-Instruct`)
 - **Hypothèse :** Un fine-tuning LoRA ($r = 8$, séquences de 256 tokens, 2 époques, 38 pas d'optimisation) sur `HuggingFaceTB/SmolLM2-360M-Instruct` fait passer le taux de sortie JSON valide `{"reponse", "symboles", "code"}` de 0 % à plus de 60 % sur les 30 exemples de test (`data/lora/test.jsonl`).
 - **Configuration et exécution :** Jeu de données généré par `scripts/preparer_lora.py` (150 exemples `train`, 30 `test`, 0 fuite). Entraînement local sur CPU (Ubuntu, Dell XPS 13 9300, sans GPU) via `scripts/entrainer_lora.py` (`lr=2e-4`, `batch_size=4`, `grad_accum=2`, `max_new_tokens=110`). Durée : 37,7 min ; perte d'entraînement passée de `2,891` à `2,352`.
 - **Résultat et diagnostic :** `evaluer.py format` affiche `0/30` (`0.000`) JSON valide avant et après LoRA (`resultats/format.jsonl`, courbe dans `figures/lora_perte.png`). L'inspection des sorties montre que le modèle répond encore en prose française sans ouvrir `{` : 38 pas sur les seules projections d'attention ne suffisent pas à corriger l'alignement conversationnel du modèle de base.
