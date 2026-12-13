@@ -359,3 +359,20 @@ qu'une hypothèse confirmée.
 - **Comptage des paramètres entraînables :** Le calcul manuel donne $32 \times [2 \times 8(960+960) + 2 \times 8(960+320) + 3 \times 8(960+2560)] = 32 \times (51\,200 + 84\,480) = 4\,341\,760$ paramètres, ce qui concorde exactement avec la sortie de `print_trainable_parameters()` (`4,341,760` sur `366,162,880`, soit `1,1857 %`).
 - **Allure des courbes (`figures/lora_perte.png`) :** La perte d'entraînement (`train_loss`) chute rapidement de `2,811` à `0,380` et la perte de validation (`eval_loss`) suit la même décroissance régulière de `2,606` à `0,458` sans remontée en fin d'entraînement (pas de surapprentissage).
 - **Résultats (`resultats/format.jsonl`) :** Le taux de JSON valide `{"reponse", "symboles", "code"}` passe de `0/30` (`0,000`) avant LoRA à `26/30` (`0,867`) après LoRA, avec `[X]` de symboles existants dans `pint 0.26.2`.
+
+
+
+### Résultats de l'évaluation — Lot 4 (Génération avec citations, `pint 0.26.2`)
+
+**Protocole :** Exécution de `scripts/generation.py` sur les 40 questions de `data/questions.jsonl` en configurations `sans_rag` et `avec_rag` (80 réponses au total), suivie d'une annotation humaine complète (`40/40` par configuration) via `scripts/juger_generation.py` et de l'évaluation automatique par `evaluer.py generation --bib pint`.
+
+| Configuration | n | Citations valides | Symboles existants | Nb symboles | Refus justes | Faux refus | Exactitude humaine | Latence méd. (s) | p95 (s) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`avec_rag`** | 40 | **0.818** | **0.956** | 45 | **0.333** | 0.059 | **0.300** (40/40) | 9.374 | 13.813 |
+| **`sans_rag`** | 40 | 0.000 | 0.556 | 18 | 0.000 | 0.059 | 0.050 (40/40) | **7.268** | **9.944** |
+
+**Analyse par catégorie et vérification de l'Hypothèse 2 :**
+- **Validation de l'Hypothèse 2 :** Le RAG réduit fortement l'invention de symboles inexistants : le taux de symboles valides passe de **55,6 %** (8 hallucinations sur 18 symboles, ex. `pint.unit`, `pint.Dimension`, `pint.set_conversion`) à **95,6 %** (seulement 2 hallucinations sur 45, toutes deux liées à `pint.UnitRegistryError` sur Q08 et Q29). Les citations respectent le format attendu dans **81,8 %** des cas.
+- **Catégorie `[inexistant]` :** Sans RAG, le modèle tombe dans tous les pièges (`0 %` de refus justes) en inventant des exemples de code plausibles. Avec RAG, il détecte l'absence de l'API dans **33,3 %** des cas (ex. redirection vers `to_reduced_units` sur Q39), mais reste vulnérable lorsqu'un chunk voisin l'induit en erreur (validation de `as_si` via le chunk `m_as` sur Q40).
+- **Catégories `[comparaison]` et `[reformulation]` :** L'exactitude passe de **5,0 %** à **30,0 %**. L'écart entre le taux de symboles existants (95,6 %) et l'exactitude réelle (30,0 %) s'explique par deux facteurs : le bruit du retrieval sur les reformulations (ex. `register_unit_format` au lieu de `define` sur Q34) et la difficulté du modèle à synthétiser des différences subtiles d'API (ex. type de retour de `Quantity.to` vs `UnitRegistry.convert` sur Q33).
+- **Latence :** L'ajout du contexte RAG augmente la latence médiane de **2,1 s** (9,37 s contre 7,27 s), ce qui reste acceptable pour une tâche de documentation technique.
