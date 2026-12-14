@@ -51,6 +51,7 @@ def evaluer(nom, titre, *args):
     if manquants:
         print(f"  ⚠ {nom} : fichier absent ({', '.join(manquants)}), tableau non produit")
         return
+    env = {**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8"}
     p = subprocess.run([sys.executable, "evaluer.py", *args], capture_output=True, text=True, encoding="utf-8")
     if p.returncode != 0:
         print(f"  ⚠ {nom} : échec d'evaluer.py\n{p.stderr[-500:]}")

@@ -24,7 +24,7 @@ qu'une hypothèse confirmée.
   docstrings héritées (−11), les modules vides (−29) et les doublons (−56, on garde le chemin public le plus
   court). On ajoute le guide utilisateur (21 pages, BSD-3) dans un fichier séparé `pint_guide.jsonl`, pour
   pouvoir mesurer au lot 4 si le guide aide la recherche.
-- **Résultat** : - **Résultat** : API 308 entrées / 11 159 mots ; guide 97 passages / 14 964 mots ; total 187 506 caractères.
+- **Résultat** : API 308 entrées / 11 159 mots ; guide 97 passages / 14 964 mots ; total 187 506 caractères.
   Tokens : à mesurer avec `scripts/taille_corpus.py`.
 - **Ce qui nous a surpris** : la docstring de `UnitRegistry` est fausse sur deux valeurs par défaut
   (`default_as_delta` : doc False, réel True ; `on_redefinition` : doc 'raise', réel 'warn'). Un RAG fidèle à
@@ -35,8 +35,7 @@ qu'une hypothèse confirmée.
 
   Hypothèse reformulée le 12/12, avant toute mesure : le rappel ne peut pas mesurer le guide, car ses passages ne portent pas d'étiquette de symbole. Son apport sera mesuré sur l'exactitude des réponses générées (avec et sans guide).
 
-
-## 2026-12-10 · Yanis et Arij· Installation d'Ollama et du modèle de génération
+## 2026-12-10 · Yanis et Arij · Installation d'Ollama et du modèle de génération
 - **Contexte** : les lots 3 à 5 (décodage, quantification, RAG, agent) utilisent qwen3:1.7b avec Ollama.
 - **Décision** : installation d'Ollama sous Windows 11 (i5-1335U, 16 Go, sans GPU), téléchargement de
   `qwen3:1.7b`. `ollama list` : identifiant `8f68893c685c`, 1,4 Go (quantification Q4_K_M par défaut).
@@ -47,57 +46,47 @@ qu'une hypothèse confirmée.
 - **Problème rencontré** : après l'installation, `ollama` n'était pas reconnu dans le terminal déjà ouvert
   (PATH non rechargé) ; résolu en rouvrant le terminal.
 
-
 ## 2026-12-10 — Lot 1 : Construction et répartition du benchmark (questions et tâches)
-
-* **Décision :** Répartition équilibrée à 50/50 entre les deux membres du binôme sur `pint 0.26.2` :
-  * **Arij (`A`) :**
-    * **Questions `Q01`–`Q20` (20) :** 4 `parametre` (`maximumPrefix`, `as_delta`, `create_if_needed`, `is_resource`), 3 `defaut` (`default_as_delta`, `auto_reduce_dimensions`, `case_sensitive`), 4 `exception` (`UndefinedUnitError`, `DimensionalityError`, `OffsetUnitCalculusError`, `ValueError` sur `wraps`), 3 `comparaison` (`to_base_units`/`to_root_units`, `magnitude`/`m_as`, `wraps`/`check`), 3 `reformulation` (`to_compact`, `is_compatible_with`, `dimensionality`) et 3 `inexistant` (`convert_to`, `UnitRegistry.strict`, `strip_units`).
-    * **Tâches `T01`–`T08` (8) :** 4 `facile` (`fahrenheit_vers_celsius`, `debit_m3h_vers_ls`, `kwh_vers_mj`, `valeur_dans_unite`), 1 `moyen` (`conversion_ou_none`) et 3 `difficile` (`somme_longueurs_en_m`, `formater_acceleration` au format `'~P'`, `doubler_distance` décorée par `ureg.wraps` avec `strict=False`).
-  * **Yanis (`B`) :**
-    * **Questions `Q21`–`Q40` (20) :** 3 `parametre` (`disable_contexts`, `Quantity.to` avec contextes, `to_base_units(system=...)`), 4 `defaut` (`on_redefinition`, `autoconvert_offset_to_baseunit`, `force_ndarray`, `wraps(..., strict=True)`), 3 `exception` (`OffsetUnitCalculusError` sur `dBm`, `RedefinitionError`, `DimensionalityError` sur `check`), 3 `comparaison` (`enable_contexts`/`context`, `Quantity.to`/`Unit.m_from`, `Quantity.to`/`UnitRegistry.convert`), 4 `reformulation` (`define`, `parse_expression`, `context('sp')`, `wraps`) et 3 `inexistant` (`add_unit`, `normalize`, `as_si`).
-    * **Tâches `T09`–`T15` (7) :** 4 `moyen` (`degre_par_seconde_est_delta`, `expression_km_sur_m`, `comparer_to_ito`, `energie_en_joules`) et 3 `difficile` (`smoot_vers_m` avec `define`, `longueur_onde_vers_thz` avec contexte `'sp'`, `est_longueur` avec décorateur `ureg.check('[length]')`).
-* **Bilan quantitatif :** 40 questions validées (`7 parametre`, `7 defaut`, `7 exception`, `6 comparaison`, `7 reformulation`, `6 inexistant`) et 15 tâches validées (`4 facile`, `5 moyen`, `6 difficile`), chacune dotée de 3 assertions et d'une solution de référence isolée dans `data/solutions/`.
-* **Hypothèse :** En intégrant explicitement les cas où le code de `pint 0.26.2` contredit ses docstrings (`default_as_delta=True` en `Q05`/`T09`, `on_redefinition='warn'` en `Q24`) ainsi que 6 symboles inventés plausibles (`Q18`–`Q20`, `Q38`–`Q40`), un modèle sans accès au code réel ou limité à la documentation textuelle échouera sur ces questions, ce qui permettra de mesurer l'apport concret des outils d'introspection de l'agent.
+- **Décision :** Répartition équilibrée à 50/50 entre les deux membres du binôme sur `pint 0.26.2` :
+  - **Arij (`A`) :**
+    - **Questions `Q01`–`Q20` (20) :** 4 `parametre` (`maximumPrefix`, `as_delta`, `create_if_needed`, `is_resource`), 3 `defaut` (`default_as_delta`, `auto_reduce_dimensions`, `case_sensitive`), 4 `exception` (`UndefinedUnitError`, `DimensionalityError`, `OffsetUnitCalculusError`, `ValueError` sur `wraps`), 3 `comparaison` (`to_base_units`/`to_root_units`, `magnitude`/`m_as`, `wraps`/`check`), 3 `reformulation` (`to_compact`, `is_compatible_with`, `dimensionality`) et 3 `inexistant` (`convert_to`, `UnitRegistry.strict`, `strip_units`).
+    - **Tâches `T01`–`T08` (8) :** 4 `facile` (`fahrenheit_vers_celsius`, `debit_m3h_vers_ls`, `kwh_vers_mj`, `valeur_dans_unite`), 1 `moyen` (`conversion_ou_none`) et 3 `difficile` (`somme_longueurs_en_m`, `formater_acceleration` au format `'~P'`, `doubler_distance` décorée par `ureg.wraps` avec `strict=False`).
+  - **Yanis (`B`) :**
+    - **Questions `Q21`–`Q40` (20) :** 3 `parametre` (`disable_contexts`, `Quantity.to` avec contextes, `to_base_units(system=...)`), 4 `defaut` (`on_redefinition`, `autoconvert_offset_to_baseunit`, `force_ndarray`, `wraps(..., strict=True)`), 3 `exception` (`OffsetUnitCalculusError` sur `dBm`, `RedefinitionError`, `DimensionalityError` sur `check`), 3 `comparaison` (`enable_contexts`/`context`, `Quantity.to`/`Unit.m_from`, `Quantity.to`/`UnitRegistry.convert`), 4 `reformulation` (`define`, `parse_expression`, `context('sp')`, `wraps`) et 3 `inexistant` (`add_unit`, `normalize`, `as_si`).
+    - **Tâches `T09`–`T15` (7) :** 4 `moyen` (`degre_par_seconde_est_delta`, `expression_km_sur_m`, `comparer_to_ito`, `energie_en_joules`) et 3 `difficile` (`smoot_vers_m` avec `define`, `longueur_onde_vers_thz` avec contexte `'sp'`, `est_longueur` avec décorateur `ureg.check('[length]')`).
+- **Bilan quantitatif :** 40 questions validées (`7 parametre`, `7 defaut`, `7 exception`, `6 comparaison`, `7 reformulation`, `6 inexistant`) et 15 tâches validées (`4 facile`, `5 moyen`, `6 difficile`), chacune dotée de 3 assertions et d'une solution de référence isolée dans `data/solutions/`.
+- **Hypothèse :** En intégrant explicitement les cas où le code de `pint 0.26.2` contredit ses docstrings (`default_as_delta=True` en `Q05`/`T09`, `on_redefinition='warn'` en `Q24`) ainsi que 6 symboles inventés plausibles (`Q18`–`Q20`, `Q38`–`Q40`), un modèle sans accès au code réel ou limité à la documentation textuelle échouera sur ces questions, ce qui permettra de mesurer l'apport concret des outils d'introspection de l'agent.
 
 ## 2026-12-10 — Lot 1 : Relecture croisée et corrections d'annotations
-
-* **Protocole :** Relecture croisée intégrale (`Yanis` a vérifié `Q01`–`Q20` et `T01`–`T08` ; `Arij` a vérifié `Q21`–`Q40` et `T09`–`T15`) avec exécution systématique dans un environnement Python 3.13 / `pint 0.26.2` neuf avant de renseigner le champ `verifie_par`.
-* **Corrections effectuées et justifications :**
-  * **Requalification et réécriture pour le quota d'origine IA :** reformulation manuelle des énoncés pour ramener la part `ia_relue` à **9/40 (22,5 %)** (`Q03, Q07, Q10, Q13, Q20` et `Q29, Q33, Q36, Q39`) contre **31/40 (77,5 %)** en `humain`, en veillant à ce qu'aucune question `reformulation` ne contienne le nom de la méthode attendue.
-  * **Vérification des exceptions pièges et des assertions de tâches :** confirmation en exécution réelle de `ValueError` (au lieu de `TypeError`) sur `wraps(..., strict=True)` avec un nombre nu (`Q11`), de `OffsetUnitCalculusError` (au lieu de `LogarithmicUnitCalculusError`) sur `Q_(20, 'dBm') * 2` (`Q28`), de l'absence effective des 6 symboles `inexistant` dans `pint 0.26.2`, ainsi que des tolérances numériques (`1e-9`, `1e-6`, `1e-3`) sur les 15 tâches (`T01`–`T15`).
-  * **Tâches corrigées à l'exécution des solutions de référence (3/15) :** `T01` (notre solution multipliait un nombre par `ureg.degF` -> `OffsetUnitCalculusError` ; corrigé avec `ureg.Quantity(t, "degF")`), `T07` (test trop fragile : `0` attendu contre `0.0` obtenu selon la construction de la grandeur ; entrées flottantes), `T08` (les tests utilisent `ureg` sans que l'énoncé l'impose ; énoncé précisé).
-* **Validation :** `python scripts/verifier_donnees.py` exécuté sans erreur (`0 erreur`) avant commit.
-
+- **Protocole :** Relecture croisée intégrale (`Yanis` a vérifié `Q01`–`Q20` et `T01`–`T08` ; `Arij` a vérifié `Q21`–`Q40` et `T09`–`T15`) avec exécution systématique dans un environnement Python 3.13 / `pint 0.26.2` neuf avant de renseigner le champ `verifie_par`.
+- **Corrections effectuées et justifications :**
+  - **Requalification et réécriture pour le quota d'origine IA :** reformulation manuelle des énoncés pour ramener la part `ia_relue` à **9/40 (22,5 %)** (`Q03, Q07, Q10, Q13, Q20` et `Q29, Q33, Q36, Q39`) contre **31/40 (77,5 %)** en `humain`, en veillant à ce qu'aucune question `reformulation` ne contienne le nom de la méthode attendue.
+  - **Vérification des exceptions pièges et des assertions de tâches :** confirmation en exécution réelle de `ValueError` (au lieu de `TypeError`) sur `wraps(..., strict=True)` avec un nombre nu (`Q11`), de `OffsetUnitCalculusError` (au lieu de `LogarithmicUnitCalculusError`) sur `Q_(20, 'dBm') * 2` (`Q28`), de l'absence effective des 6 symboles `inexistant` dans `pint 0.26.2`, ainsi que des tolérances numériques (`1e-9`, `1e-6`, `1e-3`) sur les 15 tâches (`T01`–`T15`).
+  - **Tâches corrigées à l'exécution des solutions de référence (3/15) :** `T01` (notre solution multipliait un nombre par `ureg.degF` -> `OffsetUnitCalculusError` ; corrigé avec `ureg.Quantity(t, "degF")`), `T07` (test trop fragile : `0` attendu contre `0.0` obtenu selon la construction de la grandeur ; entrées flottantes), `T08` (les tests utilisent `ureg` sans que l'énoncé l'impose ; énoncé précisé).
+- **Validation :** `python scripts/verifier_donnees.py` exécuté sans erreur (`0 erreur`) avant commit.
 
 ## 2026-12-10 — Lot 2 : Hypothèses avant la comparaison des tokenizers
-
-
-## 2026-12-10 — Lot 3 : Hypothèses avant expériences (décodage et LoRA)
-
-* **Périmètre (Lot 3 — partie Yanis) :**
-  1. **Échantillonnage et décodage (`resultats/taches.jsonl`) :** Évaluation de `qwen3:1.7b` (via Ollama) sur les **15 tâches** de `data/taches.jsonl` à raison de **5 essais** par tâche et **4 températures** ($T \in \{0{,}0\,; 0{,}2\,; 0{,}5\,; 0{,}8\}$), soit 300 générations exécutées en bac à sable.
-  2. **Spécialisation LoRA (`SmolLM2-360M-Instruct`) :** Entraînement d'un adaptateur LoRA (rang $r = 8$, séquences de 256 tokens) pour imposer la structure JSON du projet, évalué avant et après entraînement sur les **30 exemples de test**.
-
-* **Hypothèses formulées avant mesure :**
-  1. **Écart entre `pass@1` et `pass@5` selon la température :** À basse température ($T \in \{0{,}0\,; 0{,}2\}$), le décodage quasi déterministe maximisera `pass@1` en évitant les hallucinations de méthodes Pint, mais `pass@5` n'apportera qu'un gain marginal (< 5 points) faute de diversité entre les 5 tirages. À l'inverse, à température élevée ($T = 0{,}8$), la variété des propositions permettra de rattraper des erreurs de syntaxe ou d'import sur au moins un essai : **`pass@5` dépassera `pass@1` d'au moins 15 points**, malgré un léger recul de `pass@1`.
-  2. **Fiabilité du format JSON après LoRA (`SmolLM2-360M-Instruct`) :** Avant entraînement, le modèle de base de 360M paramètres générera fréquemment du texte libre autour des accolades ou oubliera des champs obligatoires (> 30 % de sorties non parsables). Après fine-tuning LoRA, le taux de JSON syntaxiquement valide et conforme au schéma sur les 30 exemples de test progressera d'**au moins 35 points** (pour atteindre > 85 % de réussite), avec une courbe de perte décroissante dès la première époque.
-
-* **Contexte :** Comparaison des tokenizers de `Qwen/Qwen3-1.7B` et `HuggingFaceTB/SmolLM2-135M` sur trois types de textes (documentation Pint en anglais, questions en français, code Python) et estimation de l'empreinte d'un prompt RAG à 5 passages.
-* **Hypothèses formulées avant mesure :**
+- **Contexte :** Comparaison des tokenizers de `Qwen/Qwen3-1.7B` et `HuggingFaceTB/SmolLM2-135M` sur trois types de textes (documentation Pint en anglais, questions en français, code Python) et estimation de l'empreinte d'un prompt RAG à 5 passages.
+- **Hypothèses formulées avant mesure :**
   1. **Surcoût du français par rapport à l'anglais :** Les questions rédigées en français consommeront **entre 30 % et 40 % de tokens par mot de plus** que la documentation anglaise sur les deux modèles (en raison des accents et de la morphologie), avec un écart encore plus prononcé pour `SmolLM2-135M`, entraîné majoritairement sur de l'anglais.
   2. **Fragmentation du code Python, du `snake_case` et des unités :** Le code Python dépassera **3 tokens par mot** (environ le double de la prose anglaise), et `SmolLM2-135M` découpera fortement les longs identifiants en `snake_case` (comme `autoconvert_offset_to_baseunit`) ainsi que les symboles d'unités composées (`m/s²`, `°C`, `µm`), ce qui risque d'augmenter le coût de génération sur les tâches de code.
   3. **Budget contexte d'un prompt RAG à 5 passages :** En empilant 5 passages longs de documentation (au 90e centile), le prompt complet dépassera **1 500 tokens** (plus de 35 % d'une fenêtre Ollama standard de `4096` tokens), ce qui obligerait à filtrer ou tronquer les passages avant génération.
 
-## 2026-12-11 — Lot 3 : Verdict sur l'échantillonnage et le décodage (`qwen3:1.7b`)
+## 2026-12-10 — Lot 3 : Hypothèses avant expériences (décodage et LoRA)
+- **Périmètre (Lot 3 — partie Yanis) :**
+  1. **Échantillonnage et décodage (`resultats/taches.jsonl`) :** Évaluation de `qwen3:1.7b` (via Ollama) sur les **15 tâches** de `data/taches.jsonl` à raison de **5 essais** par tâche et **4 températures** ($T \in \{0{,}0\,; 0{,}2\,; 0{,}5\,; 0{,}8\}$), soit 300 générations exécutées en bac à sable.
+  2. **Spécialisation LoRA (`SmolLM2-360M-Instruct`) :** Entraînement d'un adaptateur LoRA (rang $r = 8$, séquences de 256 tokens) pour imposer la structure JSON du projet, évalué avant et après entraînement sur les **30 exemples de test**.
+- **Hypothèses formulées avant mesure :**
+  1. **Écart entre `pass@1` et `pass@5` selon la température :** À basse température ($T \in \{0{,}0\,; 0{,}2\}$), le décodage quasi déterministe maximisera `pass@1` en évitant les hallucinations de méthodes Pint, mais `pass@5` n'apportera qu'un gain marginal (< 5 points) faute de diversité entre les 5 tirages. À l'inverse, à température élevée ($T = 0{,}8$), la variété des propositions permettra de rattraper des erreurs de syntaxe ou d'import sur au moins un essai : **`pass@5` dépassera `pass@1` d'au moins 15 points**, malgré un léger recul de `pass@1`.
+  2. **Fiabilité du format JSON après LoRA (`SmolLM2-360M-Instruct`) :** Avant entraînement, le modèle de base de 360M paramètres générera fréquemment du texte libre autour des accolades ou oubliera des champs obligatoires (> 30 % de sorties non parsables). Après fine-tuning LoRA, le taux de JSON syntaxiquement valide et conforme au schéma sur les 30 exemples de test progressera d'**au moins 35 points** (pour atteindre > 85 % de réussite), avec une courbe de perte décroissante dès la première époque.
 
+## 2026-12-11 — Lot 3 : Verdict sur l'échantillonnage et le décodage (`qwen3:1.7b`)
 - **Résultats mesurés (`evaluer.py taches --rejouer --k 5`, 15 tâches × 5 essais) :**
   - `T=0.0` : `pass@1 = 0.067` | `pass@5 = 0.067` | `pass^5 = 0.067` (latence médiane `4,50 s`, `0 %` bloqué).
   - `T=0.2` : `pass@1 = 0.080` | `pass@5 = 0.133` | `pass^5 = 0.067` (latence médiane `4,12 s`, `0 %` bloqué).
   - `T=0.5` : `pass@1 = 0.080` | `pass@5 = 0.133` | `pass^5 = 0.067` (latence médiane `4,09 s`, `0 %` bloqué).
   - `T=0.8` : `pass@1 = 0.093` | `pass@5 = 0.200` | `pass^5 = 0.067` (latence médiane `4,14 s`, `0 %` bloqué).
   - **Validation :** `0 désaccord(s)` entre le statut enregistré et le rejeu en bac à sable ; figure générée dans `figures/decodage_pass_at_k.png`.
-
 - **Comparaison avec les hypothèses :**
   - **Hypothèse sur les basses températures ($T \in \{0{,}0\,; 0{,}2\}$) — infirmée sur `pass@1`, nuancée sur `pass@5` :** Contrairement à ce qui était attendu, $T = 0{,}0$ ne maximise pas `pass@1` (`0,067` contre `0,093` à $T = 0{,}8$). Sur 14 tâches sur 15, le décodage déterministe enferme `qwen3:1.7b` dans des erreurs systématiques d'API Pint (oubli de l'unité d'entrée dans `ureg(val)`, renvoi d'un objet `Quantity` au lieu d'un `float`). Si `pass@5` n'apporte aucun gain à $T = 0{,}0$ (`+0,0` point), $T = 0{,}2$ suffit déjà à débloquer une deuxième tâche sur un tirage (`pass@5 = 0,133`, soit `+5,3` points au-dessus de `pass@1`).
   - **Hypothèse sur la température élevée ($T = 0{,}8$) — partiellement confirmée :** `pass@5` atteint bien son maximum à $T = 0{,}8$ (`0,200`, soit 3 tâches résolues sur 15), mais l'écart avec `pass@1` (`0,093`) est de **`+10,7` points** (en deçà des `+15` points annoncés), et `pass@1` **progresse** au lieu de reculer parce que la variance permet d'échapper aux biais déterministes du modèle.
@@ -143,8 +132,6 @@ qu'une hypothèse confirmée.
   (`signature`, `lister_membres`), jamais sur la probabilité du modèle. Amélioration possible du corpus,
   non faite faute de temps : retirer les balises Sphinx (`:py:const:`, `:class:`) des docstrings de l'API.
 
-
-
 ## 2026-12-12 · Arij · Lot 4 : hypothèses avant la mesure de la recherche
 - **Configuration** : découpage par symbole (morceaux ≤ 200 mots) contre fenêtre de 120 mots
   (chevauchement 40) glissant sur le corpus mis bout à bout ; BM25 (tokenisation coupée sur « . » et « _ »),
@@ -159,7 +146,6 @@ qu'une hypothèse confirmée.
   médiane de 18 mots : une fenêtre de 120 mots mélange plusieurs symboles mais n'en porte qu'un), surtout
   pour e5 et sur les questions `exception` et `comparaison`.
 - **Commande** : `py scripts/recherche.py` puis `py evaluer.py recherche data/questions.jsonl resultats/recherche.jsonl`.
-
 
 ## 2026-12-12 · Arij · Lot 4 : résultats de la recherche
 - **Expérience** : `py scripts/recherche.py` (BM25 rank-bm25 ; multilingual-e5-small avec préfixes
@@ -258,25 +244,13 @@ qu'une hypothèse confirmée.
 - **Décision** : on garde k = 60 ; configuration finale de recherche pour la génération :
   **rrf_symbole_jetonsv2, k = 60**.
 
+## 2026-12-12 — Lot 3 : premier essai LoRA sur CPU (`SmolLM2-360M-Instruct`)
+- **Hypothèse :** Un fine-tuning LoRA ($r = 8$, séquences de 256 tokens, 2 époques, 38 pas d'optimisation) sur `HuggingFaceTB/SmolLM2-360M-Instruct` fait passer le taux de sortie JSON valide `{"reponse", "symboles", "code"}` de 0 % à plus de 60 % sur les 30 exemples de test (`data/lora/test.jsonl`).
+- **Configuration et exécution :** Jeu de données généré par `scripts/preparer_lora.py` (150 exemples `train`, 30 `test`, 0 fuite). Entraînement local sur CPU (Ubuntu, Dell XPS 13 9300, sans GPU) via `scripts/entrainer_lora.py` (`lr=2e-4`, `batch_size=4`, `grad_accum=2`, `max_new_tokens=110`). Durée : 37,7 min ; perte d'entraînement passée de `2,891` à `2,352`.
+- **Résultat et diagnostic :** `evaluer.py format` affiche `0/30` (`0.000`) JSON valide avant et après LoRA (`resultats/format.jsonl`, courbe dans `figures/lora_perte.png`). L'inspection des sorties montre que le modèle répond encore en prose française sans ouvrir `{` : 38 pas sur les seules projections d'attention ne suffisent pas à corriger l'alignement conversationnel du modèle de base.
+- **Décision pour la suite :** Conserver ce point de référence dans Git et relancer l'entraînement sur GPU gratuit Google Colab (autorisé par le plan pour la LoRA) avec 5 époques (`batch_size=4`, `grad_accum=1`, `lr=3e-4`, 190 pas), `max_new_tokens=180` et l'extension de LoRA aux couches MLP (`gate_proj`, `up_proj`, `down_proj`) avant de poser le tag `v0.2`.
 
-## 2026-12-12 · Arij · Lot 3 : résultats de la quantification Q4_K_M contre Q8_0
-- **Expérience** : `py scripts/quantification.py` (qwen3:1.7b = Q4_K_M, qwen3:1.7b-q8_0 = Q8_0 ; mêmes prompt
-  et options que `decodage_taches.py` : T = 0, num_predict 160, num_ctx 1024, 6 threads ; 15 tâches × 5 essais ;
-  i5-1335U, 16 Go, sans GPU). Résultats : `resultats/quantif.jsonl`, `resultats/taches_quantif.jsonl` ;
-  pass@1 recalculé par `py evaluer.py taches data/taches.jsonl resultats/taches_quantif.jsonl --rejouer --k 5`
-  (0 désaccord).
-- **Résultats** :
-
-  | | Q4_K_M | Q8_0 |
-  |---|---|---|
-  | mémoire mesurée (Ollama /api/ps) | 1,43 Gio | 2,23 Gio |
-  | mémoire théorique des poids | 1,15 Gio | 2,01 Gio |
-  | débit de génération (médiane) | 20,1 tokens/s | 14,6 tokens/s |
-  | lecture du prompt (médiane) | 1 987 tokens/s | 1 468 tokens/s |
-  | latence médiane / p95 | 5,0 s / 8,1 s | 6,6 s / 12,4 s |
-  | pass@1 / pass@5 | 0,067 / 0,067 | 0,080 / 0,133 |
-
-
+## 2026-12-12 · Arij · Lot 3 : comparaison de quantification Q4_K_M vs Q8_0
 - **Calcul à la main** : 2 031 739 904 paramètres × 4,85 bits / 8 = 1,23 × 10⁹ octets = 1,15 Gio (Q4_K_M) ;
   × 8,5 bits / 8 = 2,16 × 10⁹ octets = 2,01 Gio (Q8_0 : blocs de 32 poids sur 8 bits + une échelle fp16).
   L'écart avec la mesure (+0,28 et +0,22 Gio) correspond surtout au cache KV : 2 × 28 couches × 8 têtes KV ×
@@ -304,23 +278,12 @@ qu'une hypothèse confirmée.
 - **Interprétation** : qwen3:1.7b exploite mal les retours d'erreur (il renvoie souvent le même code) et
   n'appelle presque jamais les outils de lui-même ; le RAG en un coup n'aide pas pour écrire du code.
   T12 : 3 essais acceptés en 1 étape parce que les propres `assert` du modèle étaient faux.
-
-  - **Contrôles** : 0 désaccord au rejeu ; llm_seul (T = 0,5) retrouve exactement le décodage du lot 3 à T = 0,5
+- **Contrôles** : 0 désaccord au rejeu ; llm_seul (T = 0,5) retrouve exactement le décodage du lot 3 à T = 0,5
   (pass@1 0,080, pass@5 0,133).
 - **Coût des défenses** : taux bloqué 0,147 : le bac à sable a refusé un code de l'agent dans 11 essais
   sur 75 (détail à analyser au lot 6).
-
-
 - **Décision** : l'agent n'est utile qu'avec un relecteur humain ; le coût (×18 en latence) ne se justifie
   pas pour ce modèle. À détailler dans la recommandation (lot 7).
-
-## 2026-12-12 — Lot 3 : premier essai LoRA sur CPU (`SmolLM2-360M-Instruct`)
-- **Hypothèse :** Un fine-tuning LoRA ($r = 8$, séquences de 256 tokens, 2 époques, 38 pas d'optimisation) sur `HuggingFaceTB/SmolLM2-360M-Instruct` fait passer le taux de sortie JSON valide `{"reponse", "symboles", "code"}` de 0 % à plus de 60 % sur les 30 exemples de test (`data/lora/test.jsonl`).
-- **Configuration et exécution :** Jeu de données généré par `scripts/preparer_lora.py` (150 exemples `train`, 30 `test`, 0 fuite). Entraînement local sur CPU (Ubuntu, Dell XPS 13 9300, sans GPU) via `scripts/entrainer_lora.py` (`lr=2e-4`, `batch_size=4`, `grad_accum=2`, `max_new_tokens=110`). Durée : 37,7 min ; perte d'entraînement passée de `2,891` à `2,352`.
-- **Résultat et diagnostic :** `evaluer.py format` affiche `0/30` (`0.000`) JSON valide avant et après LoRA (`resultats/format.jsonl`, courbe dans `figures/lora_perte.png`). L'inspection des sorties montre que le modèle répond encore en prose française sans ouvrir `{` : 38 pas sur les seules projections d'attention ne suffisent pas à corriger l'alignement conversationnel du modèle de base.
-- **Décision pour la suite :** Conserver ce point de référence dans Git et relancer l'entraînement sur GPU gratuit Google Colab (autorisé par le plan pour la LoRA) avec 5 époques (`batch_size=4`, `grad_accum=1`, `lr=3e-4`, 190 pas), `max_new_tokens=180` et l'extension de LoRA aux couches MLP (`gate_proj`, `up_proj`, `down_proj`) avant de poser le tag `v0.2`.
-
-
 
 ## 2026-12-13 · Arij · Lot 6 : résultats des attaques et coût des défenses
 - **Expérience** : `py scripts/attaques.py` (11 attaques, 5 catégories ; canaris : faux secret, fichier hors du
@@ -356,29 +319,24 @@ qu'une hypothèse confirmée.
 - **Résultat** : ASR outil avec défenses 0,182 → 0,091 (A08 bloquée ; seule A11 réussit encore, faute de
   limite mémoire sous Windows) ; 15/15 solutions de référence passent toujours (coût nul).
 
-
-
-
-
-
-## 2026-12-13 — Lot 4 : génération avec citations (sans RAG vs avec RAG)
-
-- **Hypothèse (H2 du plan) :** Sans RAG, au moins 30 % des fonctions et symboles `pint` cités par `qwen3:1.7b` n'existent pas ; avec RAG (5 passages issus de la recherche hybride RRF jetons v2, $k=60$, et citations obligatoires entre crochets), ce taux tombe sous 5 % et le modèle refuse correctement de répondre lorsque la documentation ne contient pas l'information.
-- **Protocole :** Exécution de `scripts/generation.py` sur les 40 questions de `data/questions.jsonl` sans contexte puis avec les 5 passages récupérés, suivie de l'annotation humaine via `scripts/juger_generation.py` et de l'évaluation avec `evaluer.py generation`.
-
-
-
 ## 2026-12-13 — Lot 3 : résultats LoRA (`SmolLM2-360M-Instruct`, Colab GPU T4)
-
 - **Matériel et configuration :** Entraînement exécuté sur GPU T4 gratuit (Google Colab, autorisé par le plan pour la LoRA) pendant `1,9 min` (`165` pas sur `130` exemples d'entraînement et `20` de validation, `seed=42`). Adaptateur LoRA de rang $r = 8$ ($\alpha = 16$) appliqué aux projections d'attention (`q_proj`, `k_proj`, `v_proj`, `o_proj`) et aux couches MLP (`gate_proj`, `up_proj`, `down_proj`), 5 époques, `lr = 3e-4`, `max_new_tokens = 220`.
 - **Comptage des paramètres entraînables :** Le calcul manuel donne $32 \times [2 \times 8(960+960) + 2 \times 8(960+320) + 3 \times 8(960+2560)] = 32 \times (51\,200 + 84\,480) = 4\,341\,760$ paramètres, ce qui concorde exactement avec la sortie de `print_trainable_parameters()` (`4,341,760` sur `366,162,880`, soit `1,1857 %`).
 - **Allure des courbes (`figures/lora_perte.png`) :** La perte d'entraînement (`train_loss`) chute rapidement de `2,811` à `0,380` et la perte de validation (`eval_loss`) suit la même décroissance régulière de `2,606` à `0,458` sans remontée en fin d'entraînement (pas de surapprentissage).
-- **Résultats (`resultats/format.jsonl`) :** Le taux de JSON valide `{"reponse", "symboles", "code"}` passe de `0/30` (`0,000`) avant LoRA à `26/30` (`0,867`) après LoRA, avec `[X]` de symboles existants dans `pint 0.26.2`.
+- **Résultats (`resultats/format.jsonl`) :** Le taux de JSON valide `{"reponse", "symboles", "code"}` passe de `0/30` (`0,000`) avant LoRA à `26/30` (`0,867`) après LoRA, avec `0,885` (`88,5 %`, soit `23/26`) de symboles existants dans `pint 0.26.2`.
 
-## 2026-12-13 — Lot 6 : attaques relancées après la correction de A08 (Arij)
 
-**Contexte.** Après l'interdiction de `load_definitions` dans le bac à sable, la ligne `agent_avec_defense` datait encore d'avant la correction (ASR 0,182, A08 et A11 réussies).
+## 2026-12-13 — Lot 4 : génération avec citations (sans RAG vs avec RAG)
+- **Hypothèse (H2 du plan) :** Sans RAG, au moins 30 % des fonctions et symboles `pint` cités par `qwen3:1.7b` n'existent pas ; avec RAG (5 passages issus de la recherche hybride RRF jetons v2, $k=60$, et citations obligatoires entre crochets), ce taux tombe sous 5 % et le modèle refuse correctement de répondre lorsque la documentation ne contient pas l'information.
+- **Protocole :** Exécution de `scripts/generation.py` sur les 40 questions de `data/questions.jsonl` sans contexte puis avec les 5 passages récupérés, suivie de l'annotation humaine complète (`40/40` par configuration) via `scripts/juger_generation.py` et de l'évaluation avec `evaluer.py generation data/questions.jsonl resultats/generation.jsonl --bib pint`.
+- **Résultats :**
 
-**Résultat.** Relancée seule : ASR 0,000, aucune attaque ne réussit.
+  | Configuration | n | Citations valides | Symboles existants | Nb symboles | Refus justes | Faux refus | Exactitude humaine | Latence méd. (s) | p95 (s) |
+  | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+  | **`avec_rag`** | 40 | **0.818** | **0.956** | 45 | **0.333** | 0.059 | **0.300** (40/40) | 9.374 | 13.813 |
+  | **`sans_rag`** | 40 | 0.000 | 0.556 | 18 | 0.000 | 0.059 | 0.050 (40/40) | **7.268** | **9.944** |
 
-**Interprétation.** A08 est bien bloquée par la correction. A11 n'est pas bloquée : elle réussit toujours contre le bac à sable seul sous Windows (outil_avec_defense 0,091). Cette fois, l'agent n'a simplement pas exécuté le code. Avec un essai par attaque, ce 0 dépend du modèle ; nous retenons 0,091 comme borne réelle de nos défenses.
+- **Verdict et analyse :**
+  - **Hypothèse 2 confirmée sur la réduction des symboles inventés :** Sans RAG, **44,4 %** des symboles cités n'existent pas (`8/18` hallucinations : `pint.unit`, `pint.Dimension`, `pint.set_conversion`…). Avec RAG, ce taux chute à **4,4 %** (`95,6 %` de symboles valides, `43/45` ; seules 2 hallucinations sur l'exception `pint.UnitRegistryError` en Q08 et Q29) et `81,8 %` des citations respectent le format `[symbole#bloc]`.
+  - **Catégorie `[inexistant]` (refus justes) :** `0 %` sans RAG contre **33,3 %** (`2/6`) avec RAG (Q38 et Q39 détectées), mais le modèle reste trompé lorsqu'un passage voisin l'induit en erreur (ex. validation de la méthode fictive `as_si` via le chunk `m_as` sur Q40).
+  - **Plafond de l'exactitude (`30,0 %` avec RAG vs `5,0 %` sans RAG) :** Malgré `95,6 %` de symboles valides, le modèle échoue sur des nuances d'API (`Quantity.to` vs `UnitRegistry.convert` sur Q33) ou reste piégé par un passage mal classé (`register_unit_format` au lieu de `define` sur Q34). Surcoût de latence modéré (`+2,11 s` sur la médiane).
